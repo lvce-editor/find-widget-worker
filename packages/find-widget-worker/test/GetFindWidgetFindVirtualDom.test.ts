@@ -135,7 +135,7 @@ test('getFindWidgetFindVirtualDom returns correct virtual dom elements with no m
   ])
 })
 
-test('getFindWidgetFindVirtualDom returns autofocus for focused input', () => {
+test('getFindWidgetFindVirtualDom styles a focused input without requesting browser autofocus', () => {
   const matchCountText = 'No matches'
   const buttons: readonly FindWidgetButton[] = []
   const fieldButtons: readonly ISearchFieldButton[] = []
@@ -145,12 +145,8 @@ test('getFindWidgetFindVirtualDom returns autofocus for focused input', () => {
 
   const result = GetFindWidgetFindVirtualDom.getFindWidgetFindVirtualDom(matchCountText, buttons, fieldButtons, matchCount, hasValue, hasError, true)
 
-  expect(result[2]).toEqual(
-    expect.objectContaining({
-      autofocus: true,
-      name: 'search-value',
-    }),
-  )
+  expect(result[1].className).toContain('SearchFieldFocused')
+  expect(result[2]).not.toHaveProperty('autofocus')
 })
 
 test('getFindWidgetFindVirtualDom returns correct virtual dom elements with matches and buttons', () => {

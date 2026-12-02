@@ -46,7 +46,6 @@ export const getFindWidgetFindVirtualDom = (
       [],
       DomEventListenerFunctions.HandleFocus,
       extraClassName,
-      inputFocused,
       hasError ? 'FindWidgetInputError' : '',
       hasError ? 'true' : '',
     ),

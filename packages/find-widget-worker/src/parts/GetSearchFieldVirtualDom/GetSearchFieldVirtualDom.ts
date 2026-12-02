@@ -13,7 +13,6 @@ export const getSearchFieldVirtualDom = (
   outsideButtons: readonly ISearchFieldButton[],
   onClick: string | number,
   extraClassName: string,
-  autofocus = false,
   ariaDescribedBy = '',
   ariaInvalid = '',
 ): readonly VirtualDomNode[] => {
@@ -39,7 +38,6 @@ export const getSearchFieldVirtualDom = (
       placeholder,
       spellcheck: false,
       type: VirtualDomElements.TextArea,
-      ...(autofocus && { autofocus: true }),
       ...(ariaDescribedBy && { ariaDescribedBy }),
       ...(ariaInvalid && { ariaInvalid }),
     },

@@ -3,6 +3,7 @@ import { setWorkspacePath } from '../test/SetWorkspacePath.js'
 
 export const name = 'find-widget-match-case-whole-word'
 
+// Requires an integrated editor document with the Find widget and its live match state.
 export const skip = 1
 
 export const test: Test = async ({ Editor, expect, FileSystem, FindWidget, Locator, Main, Workspace }) => {

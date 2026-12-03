@@ -11,8 +11,7 @@ export const getEdits = (
   startIndex: number,
   replaceAll: boolean,
   lines: readonly string[],
-  preserveCaseOption: boolean = false,
-  options?: FindOptions,
+  { options, preserveCaseOption = false }: { readonly preserveCaseOption?: boolean; readonly options?: FindOptions } = {},
 ): readonly TextEdit[] => {
   if (value.length === 0 || matches.length === 0) {
     return []
@@ -54,7 +53,7 @@ export const getEdits = (
 
     // Apply regex replacement with back-references if enabled
     let finalReplacement: string
-    if (options?.useRegularExpression && regex) {
+    if (regex && options?.useRegularExpression) {
       finalReplacement = applyRegexReplacement(originalText, regex, replacement)
     } else {
       finalReplacement = replacement

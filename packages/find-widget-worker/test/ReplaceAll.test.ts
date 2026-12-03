@@ -6,7 +6,9 @@ import * as FindRegexMatches from '../src/parts/FindRegexMatches/FindRegexMatche
 import * as GetSearchRegex from '../src/parts/GetSearchRegex/GetSearchRegex.ts'
 import { replaceAll } from '../src/parts/ReplaceAll/ReplaceAll.ts'
 
-const createState = (lines: readonly string[], value: string, replacement: string): FindWidgetState => {
+const createState = (lines: readonly string[]): FindWidgetState => {
+  const value = 'foo'
+  const replacement = 'baz'
   const base = createDefaultState()
   const regex: RegExp = GetSearchRegex.getSearchRegex(value)
   const matches: Uint32Array = FindRegexMatches.findRegexMatches(lines, regex)
@@ -34,7 +36,7 @@ test('replaceAll - applies edits for all matches', async () => {
   }
   using mockRpc = EditorWorker.registerMockRpc(commandMap)
 
-  const state = createState(['foo bar foo', 'bar foo'], 'foo', 'baz')
+  const state = createState(['foo bar foo', 'bar foo'])
   await replaceAll(state)
 
   expect(mockRpc.invocations[0]).toEqual([
@@ -75,7 +77,7 @@ test('replaceAll - updates lines after replacement', async () => {
   }
   EditorWorker.registerMockRpc(commandMap)
 
-  const state = createState(['foo bar foo', 'bar foo'], 'foo', 'baz')
+  const state = createState(['foo bar foo', 'bar foo'])
   const result = await replaceAll(state)
 
   expect(result.lines).toEqual(newLines)

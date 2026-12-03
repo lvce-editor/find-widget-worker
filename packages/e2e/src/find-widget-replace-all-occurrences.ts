@@ -1,7 +1,7 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 import { setWorkspacePath } from '../test/SetWorkspacePath.js'
 
-export const name = 'viewlet.find-replace-one-occurrence'
+export const name = 'find-widget-replace-all-occurrences'
 
 export const test: Test = async ({ Editor, FileSystem, FindWidget, Main, Workspace }) => {
   // arrange
@@ -20,9 +20,9 @@ content 2`,
   await FindWidget.setReplaceValue('replaced')
 
   // act
-  await FindWidget.replace()
+  await FindWidget.replaceAll()
 
   // assert
   await Editor.shouldHaveText(`replaced 1
-content 2`)
+replaced 2`)
 }

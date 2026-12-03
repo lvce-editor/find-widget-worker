@@ -1,7 +1,7 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 import { setWorkspacePath } from '../test/SetWorkspacePath.js'
 
-export const name = 'viewlet.editor-open-replace'
+export const name = 'find-widget-open-replace'
 
 export const test: Test = async ({ Editor, expect, FileSystem, FindWidget, Locator, Main, Workspace }) => {
   // arrange

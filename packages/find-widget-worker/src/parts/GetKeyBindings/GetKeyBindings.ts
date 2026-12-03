@@ -15,7 +15,13 @@ const focusContexts = [
   FocusKey.FocusFindWidgetToggleReplace,
 ] as const
 
-const getFocusNavigationKeyBindings = (): readonly any[] => {
+export interface KeyBinding {
+  readonly command: string
+  readonly key: number
+  readonly when: number
+}
+
+const getFocusNavigationKeyBindings = (): readonly KeyBinding[] => {
   return focusContexts.flatMap((when) => [
     {
       command: 'FindWidget.focusNextElement',
@@ -30,7 +36,7 @@ const getFocusNavigationKeyBindings = (): readonly any[] => {
   ])
 }
 
-export const getKeyBindings = (): readonly any[] => {
+export const getKeyBindings = (): readonly KeyBinding[] => {
   return [
     {
       command: 'FindWidget.close',

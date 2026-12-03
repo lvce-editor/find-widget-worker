@@ -71,7 +71,7 @@ test('getEdits - useRegularExpression with valid regex pattern', () => {
     useRegularExpression: true,
   }
   const { matches } = findMatches(lines, value, options)
-  const edits = getEdits(matches, value, replacement, 0, false, lines, false, options)
+  const edits = getEdits(matches, value, replacement, 0, false, lines, { options })
   expect(edits).toEqual([
     {
       endOffset: 3,
@@ -92,7 +92,7 @@ test('getEdits - useRegularExpression with invalid regex pattern', () => {
     useRegularExpression: true,
   }
   const { matches } = findMatches(lines, value, options)
-  const edits = getEdits(matches, value, replacement, 0, false, lines, false, options)
+  const edits = getEdits(matches, value, replacement, 0, false, lines, { options })
   expect(edits).toEqual([])
 })
 
@@ -106,7 +106,7 @@ test('getEdits - useRegularExpression with back-reference replacement', () => {
     useRegularExpression: true,
   }
   const { matches } = findMatches(lines, value, options)
-  const edits = getEdits(matches, value, replacement, 0, false, lines, false, options)
+  const edits = getEdits(matches, value, replacement, 0, false, lines, { options })
   expect(edits).toEqual([
     {
       endOffset: 11,

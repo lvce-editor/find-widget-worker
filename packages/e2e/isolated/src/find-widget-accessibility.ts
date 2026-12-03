@@ -33,7 +33,7 @@ import { setWorkspacePath } from '../../test/SetWorkspacePath.js'
 // windows narrator says:  ""
 // orca says:  "close, push button"
 
-export const name = 'viewlet.editor-find-widget-accessibility'
+export const name = 'find-widget-accessibility'
 
 export const test: Test = async ({ Editor, expect, FileSystem, Locator, Main, Workspace }) => {
   // arrange

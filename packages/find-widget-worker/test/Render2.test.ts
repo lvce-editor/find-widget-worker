@@ -11,7 +11,7 @@ test('render2 should return commands', () => {
   const newState: FindWidgetState = { ...oldState, value: 'test' }
   FindWidgetStates.set(uid, oldState, newState)
   const diffResult: readonly number[] = [DiffType.RenderContent]
-  const result: readonly any[] = Render2.render2(uid, diffResult)
+  const result: readonly unknown[] = Render2.render2(uid, diffResult)
   expect(Array.isArray(result)).toBe(true)
 })
 

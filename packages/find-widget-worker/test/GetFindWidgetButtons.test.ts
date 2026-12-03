@@ -7,8 +7,7 @@ import * as Icon from '../src/parts/Icon/Icon.ts'
 import * as Names from '../src/parts/InputName/InputName.ts'
 
 test('getFindWidgetButtons with find buttons enabled and replace buttons disabled', () => {
-  const state = CreateDefaultState.createDefaultState()
-  const { matchCase, matchWholeWord, preserveCase, useRegularExpression } = state
+  const { matchCase, matchWholeWord, preserveCase, useRegularExpression } = CreateDefaultState.createDefaultState()
   const result = GetFindWidgetButtons.getFindWidgetButtons(true, false, matchCase, matchWholeWord, useRegularExpression, preserveCase)
   expect(result.findButtons).toEqual([
     {
@@ -52,8 +51,7 @@ test('getFindWidgetButtons with find buttons enabled and replace buttons disable
 })
 
 test('getFindWidgetButtons with all buttons disabled', () => {
-  const state = CreateDefaultState.createDefaultState()
-  const { matchCase, matchWholeWord, preserveCase, useRegularExpression } = state
+  const { matchCase, matchWholeWord, preserveCase, useRegularExpression } = CreateDefaultState.createDefaultState()
   const result = GetFindWidgetButtons.getFindWidgetButtons(false, false, matchCase, matchWholeWord, useRegularExpression, preserveCase)
   expect(result.findButtons).toEqual([
     {
@@ -97,8 +95,7 @@ test('getFindWidgetButtons with all buttons disabled', () => {
 })
 
 test('getFindWidgetButtons with all buttons enabled', () => {
-  const state = CreateDefaultState.createDefaultState()
-  const { matchCase, matchWholeWord, preserveCase, useRegularExpression } = state
+  const { matchCase, matchWholeWord, preserveCase, useRegularExpression } = CreateDefaultState.createDefaultState()
   const result = GetFindWidgetButtons.getFindWidgetButtons(true, true, matchCase, matchWholeWord, useRegularExpression, preserveCase)
   expect(result.findButtons).toEqual([
     {

@@ -1,8 +1,8 @@
 const backReferenceRegex = /\$(\d{1,2})/g
 
 /**
- * Apply regex replacement with back-reference substitution ($1, $2, etc.)
- */
+Apply regex replacement with back-reference substitution ($1, $2, etc.)
+*/
 export const applyRegexReplacement = (originalText: string, regex: RegExp, replacement: string): string => {
   // Create a non-global version of the regex to get capture groups
   const flags = regex.flags.replace('g', '')

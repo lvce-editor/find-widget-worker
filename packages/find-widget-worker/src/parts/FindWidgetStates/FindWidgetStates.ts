@@ -38,9 +38,9 @@ export const disposeInstance = (instanceId: string): void => {
   registry.dispose(uid)
 }
 
-export const wrapInstanceCommand = (
-  fn: (state: FindWidgetState, ...args: readonly any[]) => FindWidgetState | Promise<FindWidgetState>,
-): ((instanceId: string, ...args: readonly any[]) => Promise<void>) => {
+export const wrapInstanceCommand = <Args extends readonly unknown[]>(
+  fn: (state: FindWidgetState, ...args: Args) => FindWidgetState | Promise<FindWidgetState>,
+): ((instanceId: string, ...args: Args) => Promise<void>) => {
   return async (instanceId, ...args): Promise<void> => {
     const uid = instanceUids.get(instanceId)
     if (uid === undefined) {
@@ -51,10 +51,7 @@ export const wrapInstanceCommand = (
       return
     }
     const newerState = await fn(states.newState, ...args)
-    if (states.oldState === newerState || states.newState === newerState) {
-      return
-    }
-    if (instanceUids.get(instanceId) !== uid) {
+    if (states.oldState === newerState || states.newState === newerState || instanceUids.get(instanceId) !== uid) {
       return
     }
     const latest = registry.get(uid)

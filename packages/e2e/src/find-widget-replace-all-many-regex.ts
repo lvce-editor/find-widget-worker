@@ -1,7 +1,7 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 import { setWorkspacePath } from '../test/SetWorkspacePath.js'
 
-export const name = 'find-replace-all-many-regex'
+export const name = 'find-widget-replace-all-many-regex'
 
 export const test: Test = async ({ Editor, FileSystem, FindWidget, Main, Workspace }) => {
   // arrange

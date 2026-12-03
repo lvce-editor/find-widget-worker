@@ -18,7 +18,7 @@ test('getFindWidgetVirtualDom - collapsed', () => {
   ]
 
   const findFieldButtons: readonly ISearchFieldButton[] = []
-  const replaceButtons: readonly any[] = []
+  const replaceButtons = [] as const
   const replaceFieldButtons: readonly ISearchFieldButton[] = []
   const result = GetFindWidgetVirtualDom.getFindWidgetVirtualDom(
     '0 matches',

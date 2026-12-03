@@ -1,7 +1,9 @@
 {
   "compilerOptions": {
+    "noFallthroughCasesInSwitch": true,
+    "libReplacement": false,
     "target": "esnext",
-    "lib": ["esnext", "DOM"],
+    "lib": ["esnext", "dom"],
     "checkJs": true,
     "module": "nodenext",
     "allowImportingTsExtensions": true,
@@ -9,7 +11,7 @@
     "forceConsistentCasingInFileNames": true,
     "noUncheckedSideEffectImports": true,
     "types": [],
-    "moduleResolution": "nodeNext",
+    "moduleResolution": "nodenext",
     "rootDir": ".",
     "allowJs": true,
     "skipLibCheck": false,

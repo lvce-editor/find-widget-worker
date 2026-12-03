@@ -11,10 +11,9 @@ import * as GetSelections from '../GetSelections/GetSelections.ts'
 import { measureInputHeight } from '../MeasureInputHeight/MeasureInputHeight.ts'
 import { restoreState } from '../RestoreState/RestoreState.ts'
 
-export const loadContent = async (state: FindWidgetState, savedState?: any): Promise<FindWidgetState> => {
+export const loadContent = async (state: FindWidgetState, savedState?: unknown): Promise<FindWidgetState> => {
   const { editorUid, editorWidth, editorX, editorY, inputBorderWidth, inputGap, inputLineHeight, inputPaddingBottom, inputPaddingTop } = state
   const fontSize = await GetFontSize.getFontSize()
-  const restoredState = restoreState(savedState)
   const {
     hasValue,
     matchCase,
@@ -25,7 +24,7 @@ export const loadContent = async (state: FindWidgetState, savedState?: any): Pro
     useRegularExpression,
     value,
     width: savedWidth,
-  } = restoredState
+  } = restoreState(savedState)
   const lines = await GetLines.getLines(editorUid)
   const selections = await GetSelections.getSelections(editorUid)
   const { width: defaultWidth, x, y } = GetFindWidgetPosition.getFindWidgetPosition(editorX, editorY, editorWidth)

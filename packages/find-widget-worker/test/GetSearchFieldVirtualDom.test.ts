@@ -71,7 +71,9 @@ test('getSearchFieldVirtualDom throws error when outsideButtons are provided', (
   const placeholder = 'test-placeholder'
   const onInput = 'test-onInput'
   const insideButtons: readonly ISearchFieldButton[] = []
-  const outsideButtons: readonly ISearchFieldButton[] = [{ icon: 'TestIcon' }] as any[]
+  const outsideButtons: readonly ISearchFieldButton[] = [
+    { checked: false, icon: 'TestIcon', name: 'Test', onClick: 'test-onClick', title: 'Test Title' },
+  ]
 
   expect(() => {
     GetSearchFieldVirtualDom.getSearchFieldVirtualDom(name, placeholder, onInput, insideButtons, outsideButtons, '', '')

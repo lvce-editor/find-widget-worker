@@ -39,8 +39,7 @@ test('regex + whole word wraps without escaping', () => {
 })
 
 const getRegexErrorMessage = (): string => {
-  // @ts-ignore
-  const isBun = Boolean(process.versions.bun)
+  const isBun = 'bun' in process.versions
   if (isBun) {
     return 'SyntaxError: Invalid regular expression: missing )'
   }

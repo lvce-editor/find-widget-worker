@@ -5,16 +5,16 @@ import { loadContent } from '../src/parts/LoadContent/LoadContent.ts'
 
 test('loadContent - empty lines', async () => {
   const commandMap = {
-    'Editor.getFindWidgetFontSize': (): any => {
+    'Editor.getFindWidgetFontSize': (): unknown => {
       return 30
     },
-    'Editor.getLines2': (): any => {
+    'Editor.getLines2': (): unknown => {
       return []
     },
-    'Editor.getSelections2': (): any => {
+    'Editor.getSelections2': (): unknown => {
       return [0, 0, 0, 0]
     },
-    'FileSystem.readDirWithFileTypes': (): any => {
+    'FileSystem.readDirWithFileTypes': (): unknown => {
       return []
     },
   }
@@ -27,16 +27,16 @@ test('loadContent - empty lines', async () => {
 
 test('loadContent - with content', async () => {
   const commandMap2 = {
-    'Editor.getFindWidgetFontSize': (): any => {
+    'Editor.getFindWidgetFontSize': (): unknown => {
       return 30
     },
-    'Editor.getLines2': (): any => {
+    'Editor.getLines2': (): unknown => {
       return ['hello world']
     },
-    'Editor.getSelections2': (): any => {
+    'Editor.getSelections2': (): unknown => {
       return [0, 0, 0, 5]
     },
-    'FileSystem.readDirWithFileTypes': (): any => {
+    'FileSystem.readDirWithFileTypes': (): unknown => {
       return []
     },
   }
@@ -58,10 +58,10 @@ test('loadContent - with content', async () => {
 
 test('loadContent - restores an intentionally empty value and saved options', async () => {
   const commandMap = {
-    'Editor.getFindWidgetFontSize': (): any => 30,
-    'Editor.getLines2': (): any => ['hello world'],
-    'Editor.getSelections2': (): any => [0, 0, 0, 5],
-    'FileSystem.readDirWithFileTypes': (): any => [],
+    'Editor.getFindWidgetFontSize': (): unknown => 30,
+    'Editor.getLines2': (): unknown => ['hello world'],
+    'Editor.getSelections2': (): unknown => [0, 0, 0, 5],
+    'FileSystem.readDirWithFileTypes': (): unknown => [],
   }
   EditorWorker.registerMockRpc(commandMap)
 

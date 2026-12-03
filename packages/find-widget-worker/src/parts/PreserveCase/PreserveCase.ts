@@ -1,7 +1,7 @@
 /**
- * Preserves the case pattern of the original text when replacing.
- * Supports uppercase, lowercase, PascalCase, and camelCase patterns.
- */
+Preserves the case pattern of the original text when replacing.
+Supports uppercase, lowercase, PascalCase, and camelCase patterns.
+*/
 export const preserveCase = (originalText: string, replacementText: string): string => {
   if (originalText.length === 0 || replacementText.length === 0) {
     return replacementText

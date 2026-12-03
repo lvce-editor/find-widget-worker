@@ -11,7 +11,7 @@ export const replaceAll = async (state: FindWidgetState): Promise<FindWidgetStat
     matchWholeWord,
     useRegularExpression,
   }
-  const edits = getEdits(matches, value, replacement, 0, true, lines, preserveCase, options)
+  const edits = getEdits(matches, value, replacement, 0, true, lines, { options, preserveCaseOption: preserveCase })
   await applyEdits(editorUid, edits)
   return updateAfterReplace(state, 0)
 }

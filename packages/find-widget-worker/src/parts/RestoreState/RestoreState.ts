@@ -1,6 +1,7 @@
 import type { RestoredState } from '../RestoredState/RestoredState.ts'
 
-export const restoreState = (savedState: any): RestoredState => {
+export const restoreState = (value: unknown): RestoredState => {
+  const savedState = value && typeof value === 'object' ? (value as Record<string, unknown>) : undefined
   return {
     hasValue: typeof savedState?.value === 'string',
     matchCase: savedState?.matchCase === true,

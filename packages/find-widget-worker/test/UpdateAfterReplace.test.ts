@@ -6,7 +6,8 @@ import * as FindRegexMatches from '../src/parts/FindRegexMatches/FindRegexMatche
 import * as GetSearchRegex from '../src/parts/GetSearchRegex/GetSearchRegex.ts'
 import { updateAfterReplace } from '../src/parts/UpdateAfterReplace/UpdateAfterReplace.ts'
 
-const createState = (lines: readonly string[], value: string, matchIndex: number = 0): FindWidgetState => {
+const createState = (lines: readonly string[], matchIndex: number = 0): FindWidgetState => {
+  const value = 'foo'
   const base = createDefaultState()
   const regex: RegExp = GetSearchRegex.getSearchRegex(value)
   const matches: Uint32Array = FindRegexMatches.findRegexMatches(lines, regex)
@@ -30,7 +31,7 @@ test('updateAfterReplace - refreshes lines and matches', async () => {
   }
   EditorWorker.registerMockRpc(commandMap)
 
-  const state = createState(['foo bar foo'], 'foo', 0)
+  const state = createState(['foo bar foo'], 0)
   const result = await updateAfterReplace(state, 0)
 
   expect(result.lines).toEqual(newLines)
@@ -47,7 +48,7 @@ test('updateAfterReplace - clamps matchIndex when matches decrease', async () =>
   }
   EditorWorker.registerMockRpc(commandMap)
 
-  const state = createState(['foo bar foo bar foo'], 'foo', 2)
+  const state = createState(['foo bar foo bar foo'], 2)
   const result = await updateAfterReplace(state, 2)
 
   expect(result.matchCount).toBe(2)
@@ -63,7 +64,7 @@ test('updateAfterReplace - resets matchIndex to 0 when no matches remain', async
   }
   EditorWorker.registerMockRpc(commandMap)
 
-  const state = createState(['foo bar foo'], 'foo', 1)
+  const state = createState(['foo bar foo'], 1)
   const result = await updateAfterReplace(state, 1)
 
   expect(result.lines).toEqual(newLines)
@@ -80,7 +81,7 @@ test('updateAfterReplace - preserves matchIndex when still valid', async () => {
   }
   EditorWorker.registerMockRpc(commandMap)
 
-  const state = createState(['foo bar foo bar foo bar foo'], 'foo', 1)
+  const state = createState(['foo bar foo bar foo bar foo'], 1)
   const result = await updateAfterReplace(state, 1)
 
   expect(result.matchCount).toBe(3)

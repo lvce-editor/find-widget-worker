@@ -3,8 +3,7 @@ import * as Create from '../src/parts/Create/Create.ts'
 import * as FindWidgetStates from '../src/parts/FindWidgetStates/FindWidgetStates.ts'
 
 test('ignores a command completion after its instance is disposed', async () => {
-  const state = Create.createInstance('editor:1:find:late', 31, 0, 0, 800, 600, 1)
-  const { instanceId } = state
+  const { instanceId } = Create.createInstance('editor:1:find:late', 31, 0, 0, 800, 600, 1)
   const { promise, resolve } = Promise.withResolvers<void>()
   const command = FindWidgetStates.wrapInstanceCommand(async (current) => {
     await promise
@@ -67,8 +66,7 @@ test('wrapInstanceCommand ignores an unchanged state', async () => {
 })
 
 test('wrapInstanceCommand updates the registered state', async () => {
-  const state = Create.createInstance('editor:find:update', 36, 0, 0, 800, 600, 1)
-  const { instanceId } = state
+  const { instanceId } = Create.createInstance('editor:find:update', 36, 0, 0, 800, 600, 1)
   const command = FindWidgetStates.wrapInstanceCommand((current) => ({
     ...current,
     value: 'updated',
@@ -80,8 +78,7 @@ test('wrapInstanceCommand updates the registered state', async () => {
 })
 
 test('wrapInstanceCommand ignores completion after the instance is reassigned', async () => {
-  const state = Create.createInstance('editor:find:reassigned', 37, 0, 0, 800, 600, 1)
-  const { instanceId } = state
+  const { instanceId } = Create.createInstance('editor:find:reassigned', 37, 0, 0, 800, 600, 1)
   const { promise, resolve } = Promise.withResolvers<void>()
   const command = FindWidgetStates.wrapInstanceCommand(async (current) => {
     await promise
@@ -101,8 +98,7 @@ test('wrapInstanceCommand ignores completion after the instance is reassigned', 
 
 test('wrapInstanceCommand ignores completion when the registered state is missing', async () => {
   const instanceId = 'editor:find:disposed-state'
-  const state = Create.create(39, 0, 0, 800, 600, 1)
-  const { value } = state
+  const { value } = Create.create(39, 0, 0, 800, 600, 1)
   FindWidgetStates.registerInstance(instanceId, 39)
   const { promise, resolve } = Promise.withResolvers<void>()
   const command = FindWidgetStates.wrapInstanceCommand(async (current) => {

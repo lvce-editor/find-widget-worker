@@ -3,6 +3,7 @@ import { setWorkspacePath } from '../test/SetWorkspacePath.js'
 
 export const name = 'find-widget-large-file'
 
+// Firefox stability for the 10,000-line match and navigation scenario remains unverified.
 export const skip = ['firefox'] as const
 
 export const test: Test = async ({ Editor, expect, FileSystem, FindWidget, Locator, Main, Workspace }) => {

@@ -9,7 +9,7 @@ export const close = async (state: FindWidgetState): Promise<FindWidgetState> =>
       instanceId,
     })
   } else {
-    await EditorWorker.invoke('Editor.closeFind2', editorUid)
+    await EditorWorker.closeFind2(editorUid)
   }
   return state
 }

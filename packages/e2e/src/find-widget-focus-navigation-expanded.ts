@@ -23,6 +23,8 @@ export const test: Test = async ({ Editor, expect, FileSystem, FindWidget, Locat
   await FindWidget.focusNextElement()
 
   // assert
+  const matchCaseButton = Locator(`.SearchFieldButton[name="MatchCase"]`)
+  await expect(matchCaseButton).toBeFocused()
 
   // TODO when navigating with replace expanded, after focusing the last
   // input button it should focus the replace element

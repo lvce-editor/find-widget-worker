@@ -75,7 +75,7 @@ export const getEdits = (
     })
   }
   if (replaceAll) {
-    edits.reverse()
+    return edits.toReversed()
   }
   return edits
 }

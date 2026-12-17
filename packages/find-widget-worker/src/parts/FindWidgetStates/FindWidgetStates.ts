@@ -1,3 +1,4 @@
+import type { StateTuple } from '@lvce-editor/viewlet-registry'
 import * as ViewletRegistry from '@lvce-editor/viewlet-registry'
 import type { FindWidgetState } from '../FindWidgetState/FindWidgetState.ts'
 
@@ -5,6 +6,16 @@ const registry = ViewletRegistry.create<FindWidgetState>()
 const instanceUids = new Map<string, number>()
 
 export const { get, getCommandIds, registerCommands, set, wrapCommand, wrapGetter } = registry
+
+// The registry types `get` as always defined, but it returns undefined for unknown or disposed uids.
+const getStates = (uid: number): StateTuple<FindWidgetState> | undefined => {
+  return registry.get(uid)
+}
+
+export const clear = (): void => {
+  registry.clear()
+  instanceUids.clear()
+}
 
 export const registerInstance = (instanceId: string, uid: number): void => {
   const previousUid = instanceUids.get(instanceId)
@@ -19,7 +30,7 @@ export const resolveUid = (instanceId: string): number | undefined => {
 }
 
 export const dispose = (uid: number): void => {
-  const state = registry.get(uid)?.newState
+  const state = getStates(uid)?.newState
   if (state) {
     const { instanceId } = state
     if (instanceId) {
@@ -46,7 +57,7 @@ export const wrapInstanceCommand = <Args extends readonly unknown[]>(
     if (uid === undefined) {
       return
     }
-    const states = registry.get(uid)
+    const states = getStates(uid)
     if (!states) {
       return
     }
@@ -54,7 +65,7 @@ export const wrapInstanceCommand = <Args extends readonly unknown[]>(
     if (states.oldState === newerState || states.newState === newerState || instanceUids.get(instanceId) !== uid) {
       return
     }
-    const latest = registry.get(uid)
+    const latest = getStates(uid)
     if (!latest) {
       return
     }

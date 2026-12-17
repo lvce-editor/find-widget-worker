@@ -13,6 +13,7 @@ export const focusIndex = async (state: FindWidgetState, index: number): Promise
   const newSelections = new Uint32Array([matchRowIndex, matchColumnIndex, matchRowIndex, matchColumnIndex + matchLength])
   await SetSelections.setSelections(editorUid, newSelections)
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- commands run through ViewletRegistry.wrapCommand, which only passes the captured state; moving to a latest-state API is a separate refactor
     ...state,
     matchIndex: index,
     selections: [...newSelections],

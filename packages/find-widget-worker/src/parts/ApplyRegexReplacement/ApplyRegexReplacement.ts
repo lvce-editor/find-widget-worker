@@ -1,5 +1,9 @@
 const backReferenceRegex = /\$(\d{1,2})/g
 
+// Placeholder that protects a literal `$$` while numbered groups are substituted.
+const nullCharacter = '\u{0}'
+const dollarPlaceholder = `${nullCharacter}DOLLAR${nullCharacter}`
+
 /**
 Apply regex replacement with back-reference substitution ($1, $2, etc.)
 */
@@ -28,7 +32,7 @@ export const applyRegexReplacement = (originalText: string, regex: RegExp, repla
   result = result.replaceAll("$'", () => '')
 
   // Handle $$ (literal $)
-  result = result.replaceAll('$$', '\u{0}DOLLAR\u{0}')
+  result = result.replaceAll('$$', () => dollarPlaceholder)
 
   // Handle $n and $nn (numbered capture groups)
   result = result.replaceAll(backReferenceRegex, (_match, groupNumber: string) => {
@@ -40,7 +44,7 @@ export const applyRegexReplacement = (originalText: string, regex: RegExp, repla
   })
 
   // Restore literal $
-  result = result.replaceAll('\u{0}DOLLAR\u{0}', '$')
+  result = result.replaceAll(dollarPlaceholder, '$')
 
   return result
 }

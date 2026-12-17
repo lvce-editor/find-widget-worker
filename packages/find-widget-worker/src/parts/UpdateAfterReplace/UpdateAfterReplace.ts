@@ -20,6 +20,7 @@ export const updateAfterReplace = async (state: FindWidgetState, matchIndex: num
   const newMatchIndex = newMatchCount === 0 ? 0 : Math.min(matchIndex, newMatchCount - 1)
 
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- commands run through ViewletRegistry.wrapCommand, which only passes the captured state; moving to a latest-state API is a separate refactor
     ...state,
     inputErrorMessage: error,
     lines: newLines,

@@ -43,5 +43,10 @@ export const test: Test = async ({ Editor, expect, FileSystem, FindWidget, Locat
   const useRegularExpressionButton = Locator(`.SearchFieldButton[name="UseRegularExpression"]`)
   await expect(useRegularExpressionButton).toBeFocused()
 
+  // act
   await FindWidget.focusNextElement()
+
+  // assert
+  const closeButton = Locator(`.IconButton[name="Close"]`)
+  await expect(closeButton).toBeFocused()
 }

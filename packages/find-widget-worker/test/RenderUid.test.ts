@@ -12,5 +12,5 @@ test('renderUid', () => {
     uid: 123,
   }
   const result = RenderUid.renderUid(oldState, newState)
-  expect(result).toEqual([RenderMethod.SetUid, 123, 456])
+  expect(result).toStrictEqual([RenderMethod.SetUid, 123, 456])
 })

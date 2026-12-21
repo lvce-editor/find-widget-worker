@@ -13,7 +13,7 @@ test('getEdits - replace one occurrence at focused index', () => {
   const regex: RegExp = GetSearchRegex.getSearchRegex(value)
   const matches: Uint32Array = FindRegexMatches.findRegexMatches(lines, regex)
   const edits = getEdits(matches, value, replacement, startIndex, replaceAll, lines)
-  expect(edits).toEqual([
+  expect(edits).toStrictEqual([
     {
       endOffset: 11,
       inserted: 'baz',
@@ -30,7 +30,7 @@ test('getEdits - replace all occurrences', () => {
   const regex: RegExp = GetSearchRegex.getSearchRegex(value)
   const matches: Uint32Array = FindRegexMatches.findRegexMatches(lines, regex)
   const edits = getEdits(matches, value, replacement, 0, true, lines)
-  expect(edits).toEqual([
+  expect(edits).toStrictEqual([
     {
       endOffset: 19,
       inserted: 'baz',
@@ -58,7 +58,7 @@ test('getEdits - no value returns empty edits', () => {
   const replacement: string = 'baz'
   const matches: Uint32Array = new Uint32Array([])
   const edits = getEdits(matches, value, replacement, 0, true, lines)
-  expect(edits).toEqual([])
+  expect(edits).toStrictEqual([])
 })
 
 test('getEdits - useRegularExpression with valid regex pattern', () => {
@@ -72,7 +72,7 @@ test('getEdits - useRegularExpression with valid regex pattern', () => {
   }
   const { matches } = findMatches(lines, value, options)
   const edits = getEdits(matches, value, replacement, 0, false, lines, { options })
-  expect(edits).toEqual([
+  expect(edits).toStrictEqual([
     {
       endOffset: 3,
       inserted: 'baz',
@@ -93,7 +93,7 @@ test('getEdits - useRegularExpression with invalid regex pattern', () => {
   }
   const { matches } = findMatches(lines, value, options)
   const edits = getEdits(matches, value, replacement, 0, false, lines, { options })
-  expect(edits).toEqual([])
+  expect(edits).toStrictEqual([])
 })
 
 test('getEdits - useRegularExpression with back-reference replacement', () => {
@@ -107,7 +107,7 @@ test('getEdits - useRegularExpression with back-reference replacement', () => {
   }
   const { matches } = findMatches(lines, value, options)
   const edits = getEdits(matches, value, replacement, 0, false, lines, { options })
-  expect(edits).toEqual([
+  expect(edits).toStrictEqual([
     {
       endOffset: 11,
       inserted: 'world hello',

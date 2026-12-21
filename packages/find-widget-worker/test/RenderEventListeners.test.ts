@@ -11,5 +11,5 @@ test('renderEventListeners should return correct array', async () => {
 
   const result = renderEventListeners(state)
 
-  expect(result).toEqual(['Viewlet.registerEventListeners', 1, expect.any(Array)])
+  expect(result).toStrictEqual(['Viewlet.registerEventListeners', 1, expect.any(Array)])
 })

@@ -9,7 +9,7 @@ test('renderFocusContext', () => {
   const oldState = createDefaultState()
   const newState = createDefaultState()
   const result = renderFocusContext(oldState, newState)
-  expect(result).toEqual([ViewletCommand.SetFocusContext, WhenExpression.FocusFindWidget])
+  expect(result).toStrictEqual([ViewletCommand.SetFocusContext, WhenExpression.FocusFindWidget])
 })
 
 test('renderFocusContext - replace input', () => {
@@ -19,7 +19,7 @@ test('renderFocusContext - replace input', () => {
     focus: SearchWhenExpression.FocusSearchReplaceInput,
   }
   const result = renderFocusContext(oldState, newState)
-  expect(result).toEqual([ViewletCommand.SetFocusContext, SearchWhenExpression.FocusFindWidgetReplace])
+  expect(result).toStrictEqual([ViewletCommand.SetFocusContext, SearchWhenExpression.FocusFindWidgetReplace])
 })
 
 test('renderFocusContext - replace button', () => {
@@ -29,7 +29,7 @@ test('renderFocusContext - replace button', () => {
     focus: SearchWhenExpression.FocusFindWidgetReplaceButton,
   }
   const result = renderFocusContext(oldState, newState)
-  expect(result).toEqual([ViewletCommand.SetFocusContext, SearchWhenExpression.FocusFindWidgetReplaceButton])
+  expect(result).toStrictEqual([ViewletCommand.SetFocusContext, SearchWhenExpression.FocusFindWidgetReplaceButton])
 })
 
 test.each([
@@ -44,7 +44,7 @@ test.each([
     focus,
   }
   const result = renderFocusContext(oldState, newState)
-  expect(result).toEqual([ViewletCommand.SetFocusContext, FocusKey.FocusFindWidgetOptions])
+  expect(result).toStrictEqual([ViewletCommand.SetFocusContext, FocusKey.FocusFindWidgetOptions])
 })
 
 test('renderFocusContext - toggle replace', () => {
@@ -54,5 +54,5 @@ test('renderFocusContext - toggle replace', () => {
     focus: SearchWhenExpression.FocusToggleReplace,
   }
   const result = renderFocusContext(oldState, newState)
-  expect(result).toEqual([ViewletCommand.SetFocusContext, FocusKey.FocusFindWidgetToggleReplace])
+  expect(result).toStrictEqual([ViewletCommand.SetFocusContext, FocusKey.FocusFindWidgetToggleReplace])
 })

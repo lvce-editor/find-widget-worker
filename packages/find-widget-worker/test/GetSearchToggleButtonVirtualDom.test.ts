@@ -6,7 +6,7 @@ import * as VirtualDomElements from '../src/parts/VirtualDomElements/VirtualDomE
 
 test('getSearchToggleButtonVirtualDom returns correct virtual dom elements for collapsed state', () => {
   const result = GetSearchToggleButtonVirtualDom.getSearchToggleButtonVirtualDom(false)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaExpanded: false,
       ariaLabel: 'Toggle Replace',
@@ -29,7 +29,7 @@ test('getSearchToggleButtonVirtualDom returns correct virtual dom elements for c
 
 test('getSearchToggleButtonVirtualDom returns correct virtual dom elements for expanded state', () => {
   const result = GetSearchToggleButtonVirtualDom.getSearchToggleButtonVirtualDom(true, 'test-onClick')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaExpanded: true,
       ariaLabel: 'Toggle Replace',

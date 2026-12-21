@@ -34,7 +34,7 @@ test('updateAfterReplace - refreshes lines and matches', async () => {
   const state = createState(['foo bar foo'], 0)
   const result = await updateAfterReplace(state, 0)
 
-  expect(result.lines).toEqual(newLines)
+  expect(result.lines).toStrictEqual(newLines)
   expect(result.matchCount).toBe(1)
   expect(result.matchIndex).toBe(0)
 })
@@ -67,7 +67,7 @@ test('updateAfterReplace - resets matchIndex to 0 when no matches remain', async
   const state = createState(['foo bar foo'], 1)
   const result = await updateAfterReplace(state, 1)
 
-  expect(result.lines).toEqual(newLines)
+  expect(result.lines).toStrictEqual(newLines)
   expect(result.matchCount).toBe(0)
   expect(result.matchIndex).toBe(0)
 })

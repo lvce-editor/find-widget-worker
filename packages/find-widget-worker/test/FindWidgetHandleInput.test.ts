@@ -20,12 +20,12 @@ test('handleInput - updates value, matches and matchCount (default user)', async
   const result: FindWidgetState = await FindWidgetHandleInput.handleInput(state, 'hello')
   expect(result.value).toBe('hello')
   expect(result.inputSource).toBe(InputSource.User)
-  expect([...result.matches]).toEqual([0, 0, 5, 1, 0, 5, 2, 0, 5])
+  expect([...result.matches]).toStrictEqual([0, 0, 5, 1, 0, 5, 2, 0, 5])
   expect(result.matchCount).toBe(3)
   expect(result.matchIndex).toBe(0)
   const { editorUid } = state
   expect(setSelections).toHaveBeenCalledWith(editorUid, new Uint32Array([0, 0, 0, 5]))
-  expect(result.selections).toEqual([0, 0, 0, 5])
+  expect(result.selections).toStrictEqual([0, 0, 0, 5])
 })
 
 test('handleInput - uses provided inputSource', async () => {

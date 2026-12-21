@@ -32,7 +32,7 @@ test('close sends the owning instance id for instance-scoped widgets', async () 
 
   await Close.close(state)
 
-  expect(received).toEqual({
+  expect(received).toStrictEqual({
     editorUid: 7,
     instanceId: 'editor:7:find:3',
   })

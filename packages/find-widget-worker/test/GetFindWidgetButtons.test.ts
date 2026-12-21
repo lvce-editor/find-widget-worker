@@ -9,7 +9,7 @@ import * as Names from '../src/parts/InputName/InputName.ts'
 test('getFindWidgetButtons with find buttons enabled and replace buttons disabled', () => {
   const { matchCase, matchWholeWord, preserveCase, useRegularExpression } = CreateDefaultState.createDefaultState()
   const result = GetFindWidgetButtons.getFindWidgetButtons(true, false, matchCase, matchWholeWord, useRegularExpression, preserveCase)
-  expect(result.findButtons).toEqual([
+  expect(result.findButtons).toStrictEqual([
     {
       disabled: false,
       icon: Icon.ArrowUp,
@@ -32,7 +32,7 @@ test('getFindWidgetButtons with find buttons enabled and replace buttons disable
       onClick: DomEventListenerFunctions.HandleClickClose,
     },
   ])
-  expect(result.replaceButtons).toEqual([
+  expect(result.replaceButtons).toStrictEqual([
     {
       disabled: true,
       icon: Icon.Replace,
@@ -53,7 +53,7 @@ test('getFindWidgetButtons with find buttons enabled and replace buttons disable
 test('getFindWidgetButtons with all buttons disabled', () => {
   const { matchCase, matchWholeWord, preserveCase, useRegularExpression } = CreateDefaultState.createDefaultState()
   const result = GetFindWidgetButtons.getFindWidgetButtons(false, false, matchCase, matchWholeWord, useRegularExpression, preserveCase)
-  expect(result.findButtons).toEqual([
+  expect(result.findButtons).toStrictEqual([
     {
       disabled: true,
       icon: Icon.ArrowUp,
@@ -76,7 +76,7 @@ test('getFindWidgetButtons with all buttons disabled', () => {
       onClick: DomEventListenerFunctions.HandleClickClose,
     },
   ])
-  expect(result.replaceButtons).toEqual([
+  expect(result.replaceButtons).toStrictEqual([
     {
       disabled: true,
       icon: Icon.Replace,
@@ -97,7 +97,7 @@ test('getFindWidgetButtons with all buttons disabled', () => {
 test('getFindWidgetButtons with all buttons enabled', () => {
   const { matchCase, matchWholeWord, preserveCase, useRegularExpression } = CreateDefaultState.createDefaultState()
   const result = GetFindWidgetButtons.getFindWidgetButtons(true, true, matchCase, matchWholeWord, useRegularExpression, preserveCase)
-  expect(result.findButtons).toEqual([
+  expect(result.findButtons).toStrictEqual([
     {
       disabled: false,
       icon: Icon.ArrowUp,
@@ -120,7 +120,7 @@ test('getFindWidgetButtons with all buttons enabled', () => {
       onClick: DomEventListenerFunctions.HandleClickClose,
     },
   ])
-  expect(result.replaceButtons).toEqual([
+  expect(result.replaceButtons).toStrictEqual([
     {
       disabled: false,
       icon: Icon.Replace,

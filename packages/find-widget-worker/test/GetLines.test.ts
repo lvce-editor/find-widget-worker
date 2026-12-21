@@ -12,5 +12,5 @@ test('getLines', async () => {
   EditorWorker.registerMockRpc(commandMap)
 
   const result = await getLines(1)
-  expect(result).toEqual(mockLines)
+  expect(result).toStrictEqual(mockLines)
 })

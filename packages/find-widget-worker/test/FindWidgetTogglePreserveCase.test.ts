@@ -31,7 +31,7 @@ test('togglePreserveCase - recomputes matches when enabling preserve case', () =
   expect(result.preserveCase).toBe(true)
   expect(result.value).toBe(value)
   expect(result.matchCount).toBe(3)
-  expect(result.matches).toEqual(expected.matches)
+  expect(result.matches).toStrictEqual(expected.matches)
 })
 
 test('togglePreserveCase - recomputes matches when disabling preserve case', () => {
@@ -51,5 +51,5 @@ test('togglePreserveCase - recomputes matches when disabling preserve case', () 
   expect(result.preserveCase).toBe(false)
   expect(result.value).toBe(value)
   expect(result.matchCount).toBe(3)
-  expect(result.matches).toEqual(expected.matches)
+  expect(result.matches).toStrictEqual(expected.matches)
 })

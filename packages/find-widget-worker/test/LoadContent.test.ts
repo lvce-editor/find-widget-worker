@@ -22,7 +22,7 @@ test('loadContent - empty lines', async () => {
 
   const state = createDefaultState()
   const result = await loadContent(state)
-  expect(result).toEqual(state)
+  expect(result).toStrictEqual(state)
 })
 
 test('loadContent - with content', async () => {
@@ -50,8 +50,8 @@ test('loadContent - with content', async () => {
   expect(result.matchIndex).toBe(0)
   expect(result.version).toBe(1)
   expect(result.focused).toBe(true)
-  expect(result.lines).toEqual(['hello world'])
-  expect(result.selections).toEqual([0, 0, 0, 5])
+  expect(result.lines).toStrictEqual(['hello world'])
+  expect(result.selections).toStrictEqual([0, 0, 0, 5])
   expect(result.fontSize).toBe(30)
   expect(result.searchInputHeight).toBeGreaterThanOrEqual(30)
 })

@@ -12,5 +12,5 @@ test('getSelections', async () => {
   EditorWorker.registerMockRpc(commandMap)
 
   const result = await getSelections(1)
-  expect(result).toEqual(mockSelections)
+  expect(result).toStrictEqual(mockSelections)
 })

@@ -39,7 +39,7 @@ test('replaceAll - applies edits for all matches', async () => {
   const state = createState(['foo bar foo', 'bar foo'])
   await replaceAll(state)
 
-  expect(mockRpc.invocations[0]).toEqual([
+  expect(mockRpc.invocations[0]).toStrictEqual([
     'Editor.applyDocumentEdits',
     1,
     [
@@ -80,7 +80,7 @@ test('replaceAll - updates lines after replacement', async () => {
   const state = createState(['foo bar foo', 'bar foo'])
   const result = await replaceAll(state)
 
-  expect(result.lines).toEqual(newLines)
+  expect(result.lines).toStrictEqual(newLines)
   expect(result.matchCount).toBe(0)
   expect(result.matchIndex).toBe(0)
 })

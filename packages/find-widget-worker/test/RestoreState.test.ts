@@ -38,7 +38,7 @@ test('restoreState preserves empty queries and all saved find options', () => {
     value: '',
     width: 512,
   })
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     hasValue: true,
     matchCase: true,
     matchWholeWord: true,

@@ -5,7 +5,7 @@ import * as VirtualDomElements from '../src/parts/VirtualDomElements/VirtualDomE
 
 test('getIconVirtualDom returns correct virtual dom element with default type', () => {
   const result = GetIconVirtualDom.getIconVirtualDom('Test')
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     childCount: 0,
     className: 'MaskIcon MaskIconTest',
     role: AriaRoles.None,
@@ -15,7 +15,7 @@ test('getIconVirtualDom returns correct virtual dom element with default type', 
 
 test('getIconVirtualDom returns correct virtual dom element with custom type', () => {
   const result = GetIconVirtualDom.getIconVirtualDom('Test', VirtualDomElements.Span)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     childCount: 0,
     className: 'MaskIcon MaskIconTest',
     role: AriaRoles.None,

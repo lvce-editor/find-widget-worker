@@ -23,7 +23,7 @@ test('getSearchFieldVirtualDom returns correct virtual dom elements', () => {
 
   const result = GetSearchFieldVirtualDom.getSearchFieldVirtualDom(name, placeholder, onInput, insideButtons, outsideButtons, onClick, '')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.SearchField,

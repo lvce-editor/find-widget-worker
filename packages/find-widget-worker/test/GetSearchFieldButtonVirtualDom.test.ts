@@ -14,7 +14,7 @@ test('getSearchFieldButtonVirtualDom returns correct virtual dom elements for un
     title: 'Test Title',
   }
   const result = GetSearchFieldButtonVirtualDom.getSearchFieldButtonVirtualDom(button)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaChecked: false,
       childCount: 1,
@@ -43,7 +43,7 @@ test('getSearchFieldButtonVirtualDom returns correct virtual dom elements for ch
     title: 'Test Title',
   }
   const result = GetSearchFieldButtonVirtualDom.getSearchFieldButtonVirtualDom(button)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaChecked: true,
       childCount: 1,

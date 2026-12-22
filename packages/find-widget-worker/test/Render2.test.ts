@@ -20,7 +20,7 @@ test('render2 should return commands', () => {
 })
 
 test('renderInstance should return an empty result for an unknown instance', () => {
-  expect(Render2.renderInstance('unknown', [])).toEqual([])
+  expect(Render2.renderInstance('unknown', [])).toStrictEqual([])
 })
 
 test('renderInstance should render a registered instance', () => {
@@ -30,5 +30,13 @@ test('renderInstance should render a registered instance', () => {
   FindWidgetStates.set(uid, state, state)
   FindWidgetStates.registerInstance(instanceId, uid)
 
-  expect(Render2.renderInstance(instanceId, [])).toEqual([])
+  expect(Render2.renderInstance(instanceId, [])).toStrictEqual([])
+})
+
+test('render2 renders state changes made after the caller computed its diff', () => {
+  const uid = 3
+  const oldState = CreateDefaultState.createDefaultState()
+  FindWidgetStates.set(uid, oldState, { ...oldState, value: 'test' })
+
+  expect(Render2.render2(uid, []).length).toBeGreaterThan(0)
 })

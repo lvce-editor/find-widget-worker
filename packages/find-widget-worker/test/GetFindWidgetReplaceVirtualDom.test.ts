@@ -7,7 +7,7 @@ import * as VirtualDomElements from '../src/parts/VirtualDomElements/VirtualDomE
 
 test('getFindWidgetReplaceVirtualDom - collapsed', () => {
   const result = GetFindWidgetReplaceVirtualDom.getFindWidgetReplaceVirtualDom(false, [], [], false)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getFindWidgetReplaceVirtualDom - expanded', () => {
@@ -24,7 +24,7 @@ test('getFindWidgetReplaceVirtualDom - expanded', () => {
 
   const result = GetFindWidgetReplaceVirtualDom.getFindWidgetReplaceVirtualDom(true, replaceButtons, replaceFieldButtons, false)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: 'FindWidgetReplace',
@@ -86,7 +86,7 @@ test('getFindWidgetReplaceVirtualDom - expanded with focused input', () => {
 
   const result = GetFindWidgetReplaceVirtualDom.getFindWidgetReplaceVirtualDom(true, replaceButtons, replaceFieldButtons, true)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: 'FindWidgetReplace',
@@ -147,7 +147,7 @@ test('getFindWidgetReplaceVirtualDom - expanded with replace field buttons', () 
 
   const result = GetFindWidgetReplaceVirtualDom.getFindWidgetReplaceVirtualDom(true, [], replaceFieldButtons, false)
 
-  expect(result).toEqual(
+  expect(result).toStrictEqual(
     expect.arrayContaining([
       {
         ariaChecked: false,

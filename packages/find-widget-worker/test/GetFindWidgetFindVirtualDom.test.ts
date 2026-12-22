@@ -40,7 +40,7 @@ test('getFindWidgetFindVirtualDom returns correct virtual dom elements with no m
 
   const result = GetFindWidgetFindVirtualDom.getFindWidgetFindVirtualDom(matchCountText, buttons, fieldButtons, matchCount, hasValue, hasError, false)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.FindWidgetFind,
@@ -189,7 +189,7 @@ test('getFindWidgetFindVirtualDom returns correct virtual dom elements with matc
 
   const result = GetFindWidgetFindVirtualDom.getFindWidgetFindVirtualDom(matchCountText, buttons, fieldButtons, matchCount, hasValue, hasError, false)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.FindWidgetFind,
@@ -318,13 +318,13 @@ test('getFindWidgetFindVirtualDom returns correct virtual dom elements with erro
 
   const result = GetFindWidgetFindVirtualDom.getFindWidgetFindVirtualDom(matchCountText, buttons, fieldButtons, matchCount, hasValue, hasError, false)
 
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 2,
     className: ClassNames.SearchField + ' ' + ClassNames.SearchFieldError,
     role: 'none',
     type: VirtualDomElements.Div,
   })
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     ariaDescribedBy: 'FindWidgetInputError',
     ariaInvalid: 'true',
     autocapitalize: 'off',

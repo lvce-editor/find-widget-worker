@@ -21,14 +21,6 @@ export const getEventListeners = (uid: number, widgetId: number): readonly DomEv
       params: ['executeWidgetCommand', 'FindWidget', 'FindWidget.focusNext', 0, widgetId],
     },
     {
-      name: DomEventListenerFunctions.HandleClickReplace,
-      params: ['executeWidgetCommand', 'FindWidget', 'FindWidget.handleClickReplace', 0, widgetId],
-    },
-    {
-      name: DomEventListenerFunctions.HandleClickReplace,
-      params: ['executeWidgetCommand', 'FindWidget', 'FindWidget.handleClickReplaceAll', 0, widgetId],
-    },
-    {
       name: DomEventListenerFunctions.HandleClickToggleReplace,
       params: ['executeWidgetCommand', 'FindWidget', 'FindWidget.toggleReplace', 0, widgetId],
     },
@@ -49,20 +41,8 @@ export const getEventListeners = (uid: number, widgetId: number): readonly DomEv
       params: ['executeWidgetCommand', 'FindWidget', 'FindWidget.handleFocus', 0, widgetId, EventExpression.TargetName],
     },
     {
-      name: DomEventListenerFunctions.HandleFocusPrevious,
-      params: ['executeWidgetCommand', 'FindWidget', 'FindWidget.handleFocusPrevious', 0, widgetId],
-    },
-    {
-      name: DomEventListenerFunctions.HandleFocusNext,
-      params: ['executeWidgetCommand', 'FindWidget', 'FindWidget.handleFocusNext', 0, widgetId],
-    },
-    {
       name: DomEventListenerFunctions.HandleToggleReplaceFocus,
       params: ['executeWidgetCommand', 'FindWidget', 'FindWidget.handleToggleReplaceFocus', 0, widgetId],
-    },
-    {
-      name: DomEventListenerFunctions.HandleClickReplaceAll,
-      params: ['executeWidgetCommand', 'FindWidget', 'FindWidget.handleClickReplaceAll', 0, widgetId],
     },
     {
       name: DomEventListenerFunctions.HandleClickButton,

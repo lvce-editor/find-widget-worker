@@ -16,7 +16,7 @@ test('getIconButtonVirtualDom - basic button', () => {
   const result = GetIconButtonVirtualDom.getIconButtonVirtualDom(iconButton)
 
   expect(result).toHaveLength(2)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaLabel: 'Test Button',
     childCount: 1,
     className: ClassNames.IconButton,
@@ -40,7 +40,7 @@ test('getIconButtonVirtualDom - disabled button', () => {
   const result = GetIconButtonVirtualDom.getIconButtonVirtualDom(iconButton)
 
   expect(result).toHaveLength(2)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaLabel: 'Disabled Button',
     childCount: 1,
     className: `${ClassNames.IconButton} ${ClassNames.IconButtonDisabled}`,

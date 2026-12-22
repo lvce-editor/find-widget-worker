@@ -16,7 +16,7 @@ test('saveState - picks subset of fields', () => {
     width: 512,
   }
   const saved = SaveState.saveState(state)
-  expect(saved).toEqual({
+  expect(saved).toStrictEqual({
     matchCase: true,
     matchWholeWord: true,
     preserveCase: false,

@@ -7,7 +7,7 @@ test('diff should return empty array for identical states', () => {
   const oldState: FindWidgetState = CreateDefaultState.createDefaultState()
   const newState: FindWidgetState = CreateDefaultState.createDefaultState()
   const result: readonly number[] = Diff.diff(oldState, newState)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('diff should return diff types when states differ', () => {

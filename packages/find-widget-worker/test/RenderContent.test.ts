@@ -20,12 +20,12 @@ test('renderContent should return patches after initial rendering', () => {
   const result: readonly unknown[] = RenderContent.renderContent(oldState, newState)
   expect(result[0]).toBe(ViewletCommand.SetPatches)
   expect(result[1]).toBe(newState.uid)
-  expect(result[2]).toEqual(expect.arrayContaining([expect.anything()]))
+  expect(result[2]).toStrictEqual(expect.arrayContaining([expect.anything()]))
 })
 
 test('renderContent should return empty patches when the DOM is unchanged', () => {
   const state: FindWidgetState = { ...CreateDefaultState.createDefaultState(), version: 1 }
   const { uid } = state
   const result: readonly unknown[] = RenderContent.renderContent(state, state)
-  expect(result).toEqual([ViewletCommand.SetPatches, uid, []])
+  expect(result).toStrictEqual([ViewletCommand.SetPatches, uid, []])
 })

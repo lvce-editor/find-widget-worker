@@ -9,5 +9,5 @@ test('renderReplaceValue - returns SetValueByName command', () => {
   const oldState: FindWidgetState = createDefaultState()
   const newState: FindWidgetState = { ...oldState, replacement: 'baz', uid: 123 }
   const result = RenderReplaceValue.renderReplaceValue(oldState, newState)
-  expect(result).toEqual([ViewletCommand.SetValueByName, 123, InputName.ReplaceValue, 'baz'])
+  expect(result).toStrictEqual([ViewletCommand.SetValueByName, 123, InputName.ReplaceValue, 'baz'])
 })

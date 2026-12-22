@@ -19,7 +19,7 @@ test('applyEdits - forwards to Editor.applyEdit', async () => {
     },
   ])
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'Editor.applyDocumentEdits',
       1,

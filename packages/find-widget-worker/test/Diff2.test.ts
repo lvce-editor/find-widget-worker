@@ -17,7 +17,7 @@ test('diff2 should return diff result for state', () => {
 })
 
 test('diffInstance should return an empty result for an unknown instance', () => {
-  expect(Diff2.diffInstance('unknown')).toEqual([])
+  expect(Diff2.diffInstance('unknown')).toStrictEqual([])
 })
 
 test('diffInstance should return the diff result for a registered instance', () => {
@@ -27,5 +27,5 @@ test('diffInstance should return the diff result for a registered instance', () 
   FindWidgetStates.set(uid, state, state)
   FindWidgetStates.registerInstance(instanceId, uid)
 
-  expect(Diff2.diffInstance(instanceId)).toEqual([])
+  expect(Diff2.diffInstance(instanceId)).toStrictEqual([])
 })

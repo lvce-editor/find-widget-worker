@@ -7,7 +7,7 @@ test('renderCss - returns SetCss with css vars', () => {
   const oldState = createDefaultState()
   const newState = { ...createDefaultState(), height: 40, uid: 7, width: 200, x: 10, y: 20 }
   const result = RenderCss.renderCss(oldState, newState)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     ViewletCommand.SetCss,
     7,
     `:root {

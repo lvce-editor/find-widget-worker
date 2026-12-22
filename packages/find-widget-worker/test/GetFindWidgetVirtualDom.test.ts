@@ -34,14 +34,14 @@ test('getFindWidgetVirtualDom - collapsed', () => {
     false,
   )
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 3,
     className: 'Viewlet ViewletFind ViewletFindWidget FindWidget',
     role: AriaRoles.Group,
     type: VirtualDomElements.Div,
   })
 
-  expect(result[3]).toEqual({
+  expect(result[3]).toStrictEqual({
     ariaExpanded: false,
     ariaLabel: 'Toggle Replace',
     childCount: 1,
@@ -54,13 +54,13 @@ test('getFindWidgetVirtualDom - collapsed', () => {
     type: VirtualDomElements.Button,
   })
 
-  expect(result[4]).toEqual({
+  expect(result[4]).toStrictEqual({
     childCount: 0,
     className: 'MaskIcon MaskIconChevronRight',
     type: 4,
   })
 
-  expect(result[5]).toEqual({
+  expect(result[5]).toStrictEqual({
     childCount: 1,
     className: ClassNames.FindWidgetRight,
     type: VirtualDomElements.Div,
@@ -104,14 +104,14 @@ test('getFindWidgetVirtualDom - expanded', () => {
     false,
   )
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 3,
     className: 'Viewlet ViewletFind ViewletFindWidget FindWidget',
     role: AriaRoles.Group,
     type: VirtualDomElements.Div,
   })
 
-  expect(result[3]).toEqual({
+  expect(result[3]).toStrictEqual({
     ariaExpanded: true,
     ariaLabel: 'Toggle Replace',
     childCount: 1,
@@ -124,7 +124,7 @@ test('getFindWidgetVirtualDom - expanded', () => {
     type: VirtualDomElements.Button,
   })
 
-  expect(result[5]).toEqual({
+  expect(result[5]).toStrictEqual({
     childCount: 2,
     className: ClassNames.FindWidgetRight,
     type: VirtualDomElements.Div,

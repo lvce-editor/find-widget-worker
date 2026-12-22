@@ -12,7 +12,7 @@ test('renderFocus - search input', () => {
     uid: 123,
   }
   const result = RenderFocus.renderFocus(oldState, newState)
-  expect(result).toEqual([ViewletCommand.FocusSelector, 123, '[name="search-value"]'])
+  expect(result).toStrictEqual([ViewletCommand.FocusSelector, 123, '[name="search-value"]'])
 })
 
 test('renderFocus - replace input', () => {
@@ -23,7 +23,7 @@ test('renderFocus - replace input', () => {
     uid: 456,
   }
   const result = RenderFocus.renderFocus(oldState, newState)
-  expect(result).toEqual([ViewletCommand.FocusSelector, 456, '[name="replace-value"]'])
+  expect(result).toStrictEqual([ViewletCommand.FocusSelector, 456, '[name="replace-value"]'])
 })
 
 test('renderFocus - match case', () => {
@@ -34,7 +34,7 @@ test('renderFocus - match case', () => {
     uid: 789,
   }
   const result = RenderFocus.renderFocus(oldState, newState)
-  expect(result).toEqual([ViewletCommand.FocusSelector, 789, '[name="MatchCase"]'])
+  expect(result).toStrictEqual([ViewletCommand.FocusSelector, 789, '[name="MatchCase"]'])
 })
 
 test('renderFocus - match whole word', () => {
@@ -45,7 +45,7 @@ test('renderFocus - match whole word', () => {
     uid: 100,
   }
   const result = RenderFocus.renderFocus(oldState, newState)
-  expect(result).toEqual([ViewletCommand.FocusSelector, 100, '[name="MatchWholeWord"]'])
+  expect(result).toStrictEqual([ViewletCommand.FocusSelector, 100, '[name="MatchWholeWord"]'])
 })
 
 test('renderFocus - regex', () => {
@@ -56,7 +56,7 @@ test('renderFocus - regex', () => {
     uid: 200,
   }
   const result = RenderFocus.renderFocus(oldState, newState)
-  expect(result).toEqual([ViewletCommand.FocusSelector, 200, '[name="UseRegularExpression"]'])
+  expect(result).toStrictEqual([ViewletCommand.FocusSelector, 200, '[name="UseRegularExpression"]'])
 })
 
 test('renderFocus - preserve case', () => {
@@ -67,7 +67,7 @@ test('renderFocus - preserve case', () => {
     uid: 300,
   }
   const result = RenderFocus.renderFocus(oldState, newState)
-  expect(result).toEqual([ViewletCommand.FocusSelector, 300, '[name="PreserveCase"]'])
+  expect(result).toStrictEqual([ViewletCommand.FocusSelector, 300, '[name="PreserveCase"]'])
 })
 
 test('renderFocus - replace all', () => {
@@ -78,7 +78,7 @@ test('renderFocus - replace all', () => {
     uid: 400,
   }
   const result = RenderFocus.renderFocus(oldState, newState)
-  expect(result).toEqual([ViewletCommand.FocusSelector, 400, '[name="ReplaceAll"]'])
+  expect(result).toStrictEqual([ViewletCommand.FocusSelector, 400, '[name="ReplaceAll"]'])
 })
 
 test('renderFocus - close button', () => {
@@ -89,7 +89,7 @@ test('renderFocus - close button', () => {
     uid: 500,
   }
   const result = RenderFocus.renderFocus(oldState, newState)
-  expect(result).toEqual([ViewletCommand.FocusSelector, 500, '[name="Close"]'])
+  expect(result).toStrictEqual([ViewletCommand.FocusSelector, 500, '[name="Close"]'])
 })
 
 test('renderFocus - toggle replace', () => {
@@ -100,7 +100,7 @@ test('renderFocus - toggle replace', () => {
     uid: 600,
   }
   const result = RenderFocus.renderFocus(oldState, newState)
-  expect(result).toEqual([ViewletCommand.FocusSelector, 600, '[name="ToggleReplace"]'])
+  expect(result).toStrictEqual([ViewletCommand.FocusSelector, 600, '[name="ToggleReplace"]'])
 })
 
 test('renderFocus - unknown focus returns empty name selector', () => {
@@ -111,5 +111,5 @@ test('renderFocus - unknown focus returns empty name selector', () => {
     uid: 700,
   }
   const result = RenderFocus.renderFocus(oldState, newState)
-  expect(result).toEqual([ViewletCommand.FocusSelector, 700, '[name=""]'])
+  expect(result).toStrictEqual([ViewletCommand.FocusSelector, 700, '[name=""]'])
 })

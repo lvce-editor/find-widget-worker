@@ -5,13 +5,16 @@ import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaul
 import * as FindWidgetHandleReplaceFocus from '../src/parts/FindWidgetHandleReplaceFocus/FindWidgetHandleReplaceFocus.ts'
 import * as FocusSource from '../src/parts/FocusSource/FocusSource.ts'
 
-test('handleReplaceFocus - no change when same focus', () => {
+test('handleReplaceFocus - same focus from user re-publishes focus context', () => {
   const state: FindWidgetState = {
     ...createDefaultState(),
     focus: WhenExpression.FocusSearchReplaceInput,
   }
+  const { focusVersion } = state
   const result = FindWidgetHandleReplaceFocus.handleReplaceFocus(state)
-  expect(result).toBe(state)
+  expect(result.focus).toBe(WhenExpression.FocusSearchReplaceInput)
+  expect(result.focusSource).toBe(FocusSource.User)
+  expect(result.focusVersion).toBe(focusVersion + 1)
 })
 
 test('handleReplaceFocus - updates focus and source when different', () => {

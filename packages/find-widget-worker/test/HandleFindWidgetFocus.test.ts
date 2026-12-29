@@ -3,9 +3,18 @@ import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaul
 import * as FocusSource from '../src/parts/FocusSource/FocusSource.ts'
 import * as HandleFindWidgetFocus from '../src/parts/HandleFindWidgetFocus/HandleFindWidgetFocus.ts'
 
-test('handleFindWidgetFocus - no change when same focus', () => {
-  const state = { ...createDefaultState(), focus: 1 }
+test('handleFindWidgetFocus - same focus from user re-publishes focus context', () => {
+  const state = { ...createDefaultState(), focus: 1, focusVersion: 4 }
   const result = HandleFindWidgetFocus.handleFindWidgetFocus(state, 1)
+  expect(result).not.toBe(state)
+  expect(result.focus).toBe(1)
+  expect(result.focusSource).toBe(FocusSource.User)
+  expect(result.focusVersion).toBe(5)
+})
+
+test('handleFindWidgetFocus - no focus key returns same state', () => {
+  const state = { ...createDefaultState(), focus: 1 }
+  const result = HandleFindWidgetFocus.handleFindWidgetFocus(state, 0)
   expect(result).toBe(state)
 })
 

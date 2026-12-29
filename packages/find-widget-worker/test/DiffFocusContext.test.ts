@@ -23,3 +23,10 @@ test('isEqual returns false when focus contexts are different', () => {
   const result: boolean = isEqual(state1, state2)
   expect(result).toBe(false)
 })
+
+test('isEqual returns false when focus is requested again with the same focus', () => {
+  const state1: FindWidgetState = createDefaultState()
+  const state2: FindWidgetState = { ...createDefaultState(), focusVersion: state1.focusVersion + 1 }
+  const result: boolean = isEqual(state1, state2)
+  expect(result).toBe(false)
+})

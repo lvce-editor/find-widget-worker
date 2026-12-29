@@ -6,13 +6,17 @@ import * as FindWidgetHandleFindFocus from '../src/parts/FindWidgetHandleFindFoc
 import * as FocusSource from '../src/parts/FocusSource/FocusSource.ts'
 import * as InputName from '../src/parts/InputName/InputName.ts'
 
-test('handleFindFocus - no change when same focus', () => {
+test('handleFindFocus - same focus from user re-publishes focus context', () => {
   const state: FindWidgetState = {
     ...createDefaultState(),
     focus: WhenExpression.FocusSearchInput,
   }
+  const { focusVersion } = state
   const result = FindWidgetHandleFindFocus.handleFindFocus(state, InputName.SearchValue)
-  expect(result).toBe(state)
+  expect(result).not.toBe(state)
+  expect(result.focus).toBe(WhenExpression.FocusSearchInput)
+  expect(result.focusSource).toBe(FocusSource.User)
+  expect(result.focusVersion).toBe(focusVersion + 1)
 })
 
 test('handleFindFocus - updates focus and source when different', () => {

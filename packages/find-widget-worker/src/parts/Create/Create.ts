@@ -31,7 +31,7 @@ const createState = (uid: number, x: number, y: number, width: number, height: n
     matches: new Uint32Array(),
     matchIndex: -1,
     matchWholeWord: false,
-    minWidth: 400,
+    minWidth: 300,
     preserveCase: false,
     replaceExpanded: false,
     replacement: '',

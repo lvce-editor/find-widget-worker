@@ -93,3 +93,20 @@ test('loadContent - restores an intentionally empty value and saved options', as
   const editorWithoutMeasuredWidth = await loadContent(createDefaultState(), { value: '', width: 512 })
   expect(editorWithoutMeasuredWidth.width).toBe(512)
 })
+
+test('loadContent - positions a restored width against the right edge of the editor', async () => {
+  const commandMap = {
+    'Editor.getFindWidgetFontSize': (): unknown => 30,
+    'Editor.getLines2': (): unknown => ['hello world'],
+    'Editor.getSelections2': (): unknown => [0, 0, 0, 5],
+    'FileSystem.readDirWithFileTypes': (): unknown => [],
+  }
+  EditorWorker.registerMockRpc(commandMap)
+
+  const state = { ...createDefaultState(), editorWidth: 800, editorX: 100, editorY: 0 }
+  const result = await loadContent(state, { value: '', width: 500 })
+  expect(result.width).toBe(500)
+  // editorX + editorWidth - width - paddingRight(20)
+  expect(result.x).toBe(100 + 800 - 500 - 20)
+  expect(result.x + result.width).toBe(100 + 800 - 20)
+})

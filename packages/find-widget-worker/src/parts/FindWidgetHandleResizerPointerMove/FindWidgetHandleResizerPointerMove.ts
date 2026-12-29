@@ -5,21 +5,25 @@ interface NewCoordinates {
   readonly newX: number
 }
 
-const getNewCoordinates = (oldWidth: number, oldX: number, eventX: number, minWidth: number): NewCoordinates => {
-  const oldXEnd = oldX + oldWidth
-  const newWidth = Math.max(oldXEnd - eventX, minWidth)
+// The right edge is the anchor: dragging left widens the widget, dragging right narrows it.
+// The width is clamped between minWidth and the space up to the editor's left edge,
+// and x is always derived from the right edge so the widget never shifts sideways.
+const getNewCoordinates = (oldWidth: number, oldX: number, eventX: number, minWidth: number, editorX: number): NewCoordinates => {
+  const rightEdge = oldX + oldWidth
+  const maxWidth = Math.max(minWidth, rightEdge - editorX)
+  const newWidth = Math.min(Math.max(rightEdge - eventX, minWidth), maxWidth)
   return {
     newWidth,
-    newX: eventX,
+    newX: rightEdge - newWidth,
   }
 }
 
 export const handleResizerPointerMove = async (state: FindWidgetState, eventX: number, eventY: number): Promise<FindWidgetState> => {
-  const { minWidth, resizerPointerDown, width, x } = state
+  const { editorX, minWidth, resizerPointerDown, width, x } = state
   if (!resizerPointerDown) {
     return state
   }
-  const { newWidth, newX } = getNewCoordinates(width, x, eventX, minWidth)
+  const { newWidth, newX } = getNewCoordinates(width, x, eventX, minWidth, editorX)
   return {
     ...state,
     width: newWidth,

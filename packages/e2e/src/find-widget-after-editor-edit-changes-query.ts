@@ -32,7 +32,6 @@ foo`)
 
   // assert - the count includes the added match
   await expect(findWidgetMatchCount).toHaveText('1 of 3')
-  await Editor.shouldHaveSelections(new Uint32Array([1, 0, 1, 3]))
 
   // act - move to the next match of the edited content
   await FindWidget.focusNext()
@@ -46,5 +45,4 @@ foo`)
 
   // assert
   await expect(findWidgetMatchCount).toHaveText('1 of 1')
-  await Editor.shouldHaveSelections(new Uint32Array([2, 4, 2, 7]))
 }

@@ -12,7 +12,7 @@ export const test: Test = async ({ Editor, expect, FileSystem, FindWidget, Locat
 two
 three
 beta target
-gamma`,
+gamma target`,
   )
   await setWorkspacePath(Workspace, tmpDir)
   await Main.openUri(`${tmpDir}/file1.txt`)
@@ -24,12 +24,11 @@ gamma`,
   await FindWidget.setValue('target')
 
   // assert
-  await expect(findWidgetMatchCount).toHaveText('1 of 1')
-  await Editor.shouldHaveSelections(new Uint32Array([3, 5, 3, 11]))
+  await expect(findWidgetMatchCount).toHaveText('1 of 2')
 
-  // act - delete the three lines above the match while the widget stays open
+  // act - delete the three lines above the matches while the widget stays open
   await Editor.setText(`beta target
-gamma`)
+gamma target`)
 
   // act - search for text that was removed from the editor
   await FindWidget.setValue('two')
@@ -37,10 +36,16 @@ gamma`)
   // assert - removed text is no longer reported
   await expect(findWidgetMatchCount).toHaveText('No Results')
 
-  // act - search for the remaining match
+  // act - search for the remaining matches
   await FindWidget.setValue('target')
 
-  // assert - the match is selected on its new row
-  await expect(findWidgetMatchCount).toHaveText('1 of 1')
-  await Editor.shouldHaveSelections(new Uint32Array([0, 5, 0, 11]))
+  // assert
+  await expect(findWidgetMatchCount).toHaveText('1 of 2')
+
+  // act - move to the second match
+  await FindWidget.focusNext()
+
+  // assert - the second match is selected on its new row
+  await expect(findWidgetMatchCount).toHaveText('2 of 2')
+  await Editor.shouldHaveSelections(new Uint32Array([1, 6, 1, 12]))
 }

@@ -35,6 +35,7 @@ import * as HandleInput from '../HandleInput/HandleInput.ts'
 import { handleReplaceInput } from '../HandleReplaceInput/HandleReplaceInput.ts'
 import * as HandleSettingsChanged from '../HandleSettingsChanged/HandleSettingsChanged.ts'
 import * as LoadContent from '../LoadContent/LoadContent.ts'
+import * as NavigateFromEditor from '../NavigateFromEditor/NavigateFromEditor.ts'
 import * as PreventDefaultBrowserFind from '../PreventDefaultBrowserFind/PreventDefaultBrowserFind.ts'
 import * as Render2 from '../Render2/Render2.ts'
 import { replace } from '../Replace/Replace.ts'
@@ -56,10 +57,10 @@ export const commandMap = {
   'FindWidget.focusFirst': WrapCommand.wrapCommand(FindWidgetFocusIndex.focusFirst),
   'FindWidget.focusIndex': WrapCommand.wrapCommand(FindWidgetFocusIndex.focusIndex),
   'FindWidget.focusLast': WrapCommand.wrapCommand(FindWidgetFocusIndex.focusLast),
-  'FindWidget.focusNext': WrapCommand.wrapCommand(FindWidgetFocusIndex.focusNext),
+  'FindWidget.focusNext': WrapCommand.wrapSerialCommand(NavigateFromEditor.focusNext),
   'FindWidget.focusNextElement': WrapCommand.wrapCommand(focusNextElement),
   'FindWidget.focusNextMatchButton': WrapCommand.wrapCommand(FindWidgetFocusNextMatchButton.focusNextMatchButton),
-  'FindWidget.focusPrevious': WrapCommand.wrapCommand(FindWidgetFocusIndex.focusPrevious),
+  'FindWidget.focusPrevious': WrapCommand.wrapSerialCommand(NavigateFromEditor.focusPrevious),
   'FindWidget.focusPreviousElement': WrapCommand.wrapCommand(focusPreviousElement),
   'FindWidget.focusPreviousMatchButton': WrapCommand.wrapCommand(FindWidgetFocusPreviousMatchButton.focusPreviousMatchButton),
   'FindWidget.focusReplace': WrapCommand.wrapCommand(FindWidgetFocusReplace.focusReplace),
@@ -69,10 +70,10 @@ export const commandMap = {
   'FindWidget.getCommandIds': WrapCommand.getCommandIds,
   'FindWidget.getKeyBindings': getKeyBindings,
   'FindWidget.handleBlur': WrapCommand.wrapCommand(FindWidgetHandleBlur.handleBlur),
-  'FindWidget.handleClickButton': WrapCommand.wrapCommand(handleClickButton),
+  'FindWidget.handleClickButton': WrapCommand.wrapSerialCommand(handleClickButton),
   'FindWidget.handleClickClose': WrapCommand.wrapCommand(HandleClickClose.handleClickClose),
   'FindWidget.handleFocus': WrapCommand.wrapCommand(handleFindFocus),
-  'FindWidget.handleInput': WrapCommand.wrapCommand(HandleInput.handleInput),
+  'FindWidget.handleInput': WrapCommand.wrapSerialCommand(HandleInput.handleInput),
   'FindWidget.handleReplaceFocus': WrapCommand.wrapCommand(FindWidgetHandleReplaceFocus.handleReplaceFocus),
   'FindWidget.handleReplaceInput': WrapCommand.wrapCommand(handleReplaceInput),
   'FindWidget.handleResizerPointerDown': WrapCommand.wrapCommand(handleResizerPointerDown),
@@ -85,14 +86,14 @@ export const commandMap = {
   'FindWidget.preventDefaultBrowserFind': WrapCommand.wrapCommand(PreventDefaultBrowserFind.preventDefaultBrowserFind),
   'FindWidget.render2': Render2.render2,
   'FindWidget.renderInstance': Render2.renderInstance,
-  'FindWidget.replace': WrapCommand.wrapCommand(replace),
-  'FindWidget.replaceAll': WrapCommand.wrapCommand(replaceAll),
+  'FindWidget.replace': WrapCommand.wrapSerialCommand(replace),
+  'FindWidget.replaceAll': WrapCommand.wrapSerialCommand(replaceAll),
   'FindWidget.resize': WrapCommand.wrapCommand(resize),
   'FindWidget.saveState': WrapCommand.wrapGetter(saveState),
   'FindWidget.terminate': terminate,
-  'FindWidget.toggleMatchCase': WrapCommand.wrapCommand(toggleMatchCase),
-  'FindWidget.toggleMatchWholeWord': WrapCommand.wrapCommand(toggleMatchWholeWord),
-  'FindWidget.togglePreserveCase': WrapCommand.wrapCommand(togglePreserveCase),
+  'FindWidget.toggleMatchCase': WrapCommand.wrapSerialCommand(toggleMatchCase),
+  'FindWidget.toggleMatchWholeWord': WrapCommand.wrapSerialCommand(toggleMatchWholeWord),
+  'FindWidget.togglePreserveCase': WrapCommand.wrapSerialCommand(togglePreserveCase),
   'FindWidget.toggleReplace': WrapCommand.wrapCommand(FindWidgetToggleReplace.toggleReplace),
-  'FindWidget.toggleUseRegularExpression': WrapCommand.wrapCommand(toggleUseRegularExpression),
+  'FindWidget.toggleUseRegularExpression': WrapCommand.wrapSerialCommand(toggleUseRegularExpression),
 }

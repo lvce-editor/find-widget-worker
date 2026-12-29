@@ -6,6 +6,11 @@ import * as FindRegexMatches from '../src/parts/FindRegexMatches/FindRegexMatche
 import * as GetSearchRegex from '../src/parts/GetSearchRegex/GetSearchRegex.ts'
 import { replaceAll } from '../src/parts/ReplaceAll/ReplaceAll.ts'
 
+// The pre-edit and post-edit reads of the editor lines are also recorded; select the edit itself.
+const findApplyEdits = (invocations: readonly (readonly unknown[])[]): readonly unknown[] | undefined => {
+  return invocations.find((invocation) => invocation[0] === 'Editor.applyDocumentEdits')
+}
+
 const createState = (lines: readonly string[]): FindWidgetState => {
   const value = 'foo'
   const replacement = 'baz'
@@ -25,21 +30,23 @@ const createState = (lines: readonly string[]): FindWidgetState => {
 }
 
 test('replaceAll - applies edits for all matches', async () => {
+  const lines = ['foo bar foo', 'bar foo']
   const newLines = ['baz bar baz', 'bar baz']
-  const commandMap = {
+  let reads = 0
+  using mockRpc = EditorWorker.registerMockRpc({
     'Editor.applyDocumentEdits': (): undefined => {
       return undefined
     },
     'Editor.getLines2': (): readonly string[] => {
-      return newLines
+      reads++
+      return reads === 1 ? lines : newLines
     },
-  }
-  using mockRpc = EditorWorker.registerMockRpc(commandMap)
+  })
 
-  const state = createState(['foo bar foo', 'bar foo'])
+  const state = createState(lines)
   await replaceAll(state)
 
-  expect(mockRpc.invocations[0]).toStrictEqual([
+  expect(findApplyEdits(mockRpc.invocations)).toStrictEqual([
     'Editor.applyDocumentEdits',
     1,
     [

@@ -5,13 +5,18 @@ import { getEdits } from '../GetEdits/GetEdits.ts'
 import { updateAfterReplace } from '../UpdateAfterReplace/UpdateAfterReplace.ts'
 
 export const replace = async (state: FindWidgetState): Promise<FindWidgetState> => {
-  const { editorUid, lines, matchCase, matches, matchIndex, matchWholeWord, preserveCase, replacement, useRegularExpression, value } = state
+  const { editorUid, matchCase, matchIndex, matchWholeWord, preserveCase, replacement, useRegularExpression, value } = state
   const options: FindOptions = {
     matchCase,
     matchWholeWord,
     useRegularExpression,
   }
-  const edits = getEdits(matches, value, replacement, matchIndex, false, lines, { options, preserveCaseOption: preserveCase })
+  // Edit the matches of the editor's current content, not the copy saved when the widget opened.
+  const current = await updateAfterReplace(state, matchIndex)
+  const edits = getEdits(current.matches, value, replacement, current.matchIndex, false, current.lines, {
+    options,
+    preserveCaseOption: preserveCase,
+  })
   await applyEdits(editorUid, edits)
-  return updateAfterReplace(state, matchIndex)
+  return updateAfterReplace(state, current.matchIndex)
 }

@@ -5,7 +5,7 @@ import type { FindWidgetState } from '../FindWidgetState/FindWidgetState.ts'
 const registry = ViewletRegistry.create<FindWidgetState>()
 const instanceUids = new Map<string, number>()
 
-export const { get, getCommandIds, registerCommands, set, wrapCommand, wrapGetter } = registry
+export const { get, getCommandIds, registerCommands, set, wrapCommand, wrapGetter, wrapSerialCommand } = registry
 
 // The registry types `get` as always defined, but it returns undefined for unknown or disposed uids.
 const getStates = (uid: number): StateTuple<FindWidgetState> | undefined => {

@@ -24,7 +24,6 @@ content 2`,
   await expect(resizer).toBeVisible()
   await expect(findWidgetInput).toBeFocused()
 
-
   const dispatchPointer = async (type: 'pointerdown' | 'pointermove' | 'pointerup', clientX: number): Promise<void> => {
     // eslint-disable-next-line @typescript-eslint/no-deprecated -- pointer tracking needs real pointer events; the pinned fixture has no typed pointer command
     await resizer.dispatchEvent(type, {

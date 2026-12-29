@@ -18,15 +18,12 @@ content 2`,
 
   const findWidget = Locator('.FindWidget')
   const resizer = Locator('.FindWidget .Resizer')
+  const findWidgetInput = Locator('.FindWidget .MultilineInputBox')
   await expect(findWidget).toBeVisible()
   await expect(findWidget).toHaveCSS('width', '300px')
   await expect(resizer).toBeVisible()
+  await expect(findWidgetInput).toBeFocused()
 
-  // diagnostic - closing before any drag
-  await FindWidget.close()
-  await expect(findWidget).toBeHidden()
-  await Editor.openFindWidget()
-  await expect(findWidget).toBeVisible()
 
   const dispatchPointer = async (type: 'pointerdown' | 'pointermove' | 'pointerup', clientX: number): Promise<void> => {
     // eslint-disable-next-line @typescript-eslint/no-deprecated -- pointer tracking needs real pointer events; the pinned fixture has no typed pointer command
@@ -61,7 +58,6 @@ content 2`,
   await expect(findWidget).toHaveCSS('width', '300px')
 
   // assert - the search input keeps its value and focus after resizing
-  const findWidgetInput = Locator('.FindWidget .MultilineInputBox')
   await expect(findWidgetInput).toHaveValue('content')
   await expect(findWidgetInput).toBeFocused()
 

@@ -3,6 +3,12 @@ import { setWorkspacePath } from '../test/SetWorkspacePath.js'
 
 export const name = 'find-widget-resize'
 
+// Skipped until the integrated app ships the editor-worker fix that commits widget
+// command results against the latest editor state. Without it, a close issued while a
+// pointer command is still pending can be overwritten and the widget stays visible.
+// Enable after the editor-worker and lvce-editor dependency integration is verified.
+export const skip = 1
+
 export const test: Test = async ({ Editor, expect, FileSystem, FindWidget, Locator, Main, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()

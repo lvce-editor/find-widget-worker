@@ -22,6 +22,12 @@ content 2`,
   await expect(findWidget).toHaveCSS('width', '300px')
   await expect(resizer).toBeVisible()
 
+  // diagnostic - closing before any drag
+  await FindWidget.close()
+  await expect(findWidget).toBeHidden()
+  await Editor.openFindWidget()
+  await expect(findWidget).toBeVisible()
+
   const dispatchPointer = async (type: 'pointerdown' | 'pointermove' | 'pointerup', clientX: number): Promise<void> => {
     // eslint-disable-next-line @typescript-eslint/no-deprecated -- pointer tracking needs real pointer events; the pinned fixture has no typed pointer command
     await resizer.dispatchEvent(type, {

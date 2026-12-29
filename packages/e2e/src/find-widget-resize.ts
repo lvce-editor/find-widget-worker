@@ -54,9 +54,12 @@ content 2`,
   // assert - width unchanged after release
   await expect(findWidget).toHaveCSS('width', '300px')
 
-  // assert - the widget still works after resizing
+  // assert - the search input keeps its value and focus after resizing
   const findWidgetInput = Locator('.FindWidget .MultilineInputBox')
   await expect(findWidgetInput).toHaveValue('content')
+  await expect(findWidgetInput).toBeFocused()
+
+  // assert - closing still works after resizing
   await FindWidget.close()
   await expect(findWidget).toBeHidden()
 }

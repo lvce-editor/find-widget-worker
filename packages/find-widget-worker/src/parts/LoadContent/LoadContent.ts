@@ -27,7 +27,7 @@ export const loadContent = async (state: FindWidgetState, savedState?: unknown):
   } = restoreState(savedState)
   const lines = await GetLines.getLines(editorUid)
   const selections = await GetSelections.getSelections(editorUid)
-  const { width: defaultWidth, x, y } = GetFindWidgetPosition.getFindWidgetPosition(editorX, editorY, editorWidth)
+  const { width: defaultWidth } = GetFindWidgetPosition.getFindWidgetPosition(editorX, editorY, editorWidth)
   if (lines.length === 0) {
     return state
   }
@@ -38,6 +38,8 @@ export const loadContent = async (state: FindWidgetState, savedState?: unknown):
   if (typeof savedWidth === 'number' && savedWidth > 0) {
     width = editorWidth > 0 ? Math.min(savedWidth, editorWidth) : savedWidth
   }
+  // Position from the final width so a restored width stays right-aligned.
+  const { x, y } = GetFindWidgetPosition.getFindWidgetPosition(editorX, editorY, editorWidth, width)
   const { height, inputHeight } = measureInputHeight(
     actualValue,
     inputLineHeight,

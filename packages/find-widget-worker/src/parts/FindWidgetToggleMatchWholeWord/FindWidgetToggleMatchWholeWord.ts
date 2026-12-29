@@ -1,12 +1,12 @@
 import { InputSource } from '@lvce-editor/constants'
 import type { FindWidgetState } from '../FindWidgetState/FindWidgetState.ts'
-import * as FindWidgetRefresh from '../FindWidgetRefresh/FindWidgetRefresh.ts'
+import * as RefreshFromEditor from '../RefreshFromEditor/RefreshFromEditor.ts'
 
-export const toggleMatchWholeWord = (state: FindWidgetState): FindWidgetState => {
+export const toggleMatchWholeWord = (state: FindWidgetState): Promise<FindWidgetState> => {
   const { matchWholeWord } = state
   const newState: FindWidgetState = {
     ...state,
     matchWholeWord: !matchWholeWord,
   }
-  return FindWidgetRefresh.refresh(newState, newState.value, InputSource.User)
+  return RefreshFromEditor.refreshFromEditor(newState, newState.value, InputSource.User)
 }

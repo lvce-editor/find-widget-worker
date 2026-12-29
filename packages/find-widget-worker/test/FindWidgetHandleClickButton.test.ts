@@ -1,9 +1,16 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import { WhenExpression } from '@lvce-editor/constants'
+import { EditorWorker } from '@lvce-editor/rpc-registry'
 import type { FindWidgetState } from '../src/parts/FindWidgetState/FindWidgetState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as FindWidgetHandleClickButton from '../src/parts/FindWidgetHandleClickButton/FindWidgetHandleClickButton.ts'
 import * as InputName from '../src/parts/InputName/InputName.ts'
+
+beforeEach(() => {
+  EditorWorker.registerMockRpc({
+    'Editor.getLines2': (): readonly string[] => [],
+  })
+})
 
 test('handleClickButton - toggle match case', async () => {
   const state: FindWidgetState = {

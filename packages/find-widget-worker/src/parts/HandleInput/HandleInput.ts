@@ -1,11 +1,11 @@
 import { InputSource, WhenExpression } from '@lvce-editor/constants'
 import type { FindWidgetState } from '../FindWidgetState/FindWidgetState.ts'
 import * as FindWidgetFocusIndex from '../FindWidgetFocusIndex/FindWidgetFocusIndex.ts'
-import * as FindWidgetRefresh from '../FindWidgetRefresh/FindWidgetRefresh.ts'
 import * as FocusSource from '../FocusSource/FocusSource.ts'
+import * as RefreshFromEditor from '../RefreshFromEditor/RefreshFromEditor.ts'
 
 export const handleInput = async (state: FindWidgetState, value: string, inputSource = InputSource.User): Promise<FindWidgetState> => {
-  const newState = FindWidgetRefresh.refresh(state, value, inputSource)
+  const newState = await RefreshFromEditor.refreshFromEditor(state, value, inputSource)
   if (inputSource !== InputSource.User) {
     return newState
   }

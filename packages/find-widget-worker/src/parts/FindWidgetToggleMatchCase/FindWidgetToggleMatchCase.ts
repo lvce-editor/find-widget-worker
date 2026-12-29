@@ -1,12 +1,12 @@
 import { InputSource } from '@lvce-editor/constants'
 import type { FindWidgetState } from '../FindWidgetState/FindWidgetState.ts'
-import * as FindWidgetRefresh from '../FindWidgetRefresh/FindWidgetRefresh.ts'
+import * as RefreshFromEditor from '../RefreshFromEditor/RefreshFromEditor.ts'
 
-export const toggleMatchCase = (state: FindWidgetState): FindWidgetState => {
+export const toggleMatchCase = (state: FindWidgetState): Promise<FindWidgetState> => {
   const { matchCase } = state
   const newState: FindWidgetState = {
     ...state,
     matchCase: !matchCase,
   }
-  return FindWidgetRefresh.refresh(newState, newState.value, InputSource.User)
+  return RefreshFromEditor.refreshFromEditor(newState, newState.value, InputSource.User)
 }

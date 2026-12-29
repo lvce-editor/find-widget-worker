@@ -1,21 +1,31 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
+import { EditorWorker } from '@lvce-editor/rpc-registry'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as FindWidgetRefreshWithEditor from '../src/parts/FindWidgetRefreshWithEditor/FindWidgetRefreshWithEditor.ts'
 import * as FindWidgetTogglePreserveCase from '../src/parts/FindWidgetTogglePreserveCase/FindWidgetTogglePreserveCase.ts'
 
-test('togglePreserveCase - toggles from false to true', () => {
+const editor: { lines: readonly string[] } = { lines: [] }
+
+beforeEach(() => {
+  editor.lines = []
+  EditorWorker.registerMockRpc({
+    'Editor.getLines2': (): readonly string[] => editor.lines,
+  })
+})
+
+test('togglePreserveCase - toggles from false to true', async () => {
   const state = createDefaultState()
-  const result = FindWidgetTogglePreserveCase.togglePreserveCase(state)
+  const result = await FindWidgetTogglePreserveCase.togglePreserveCase(state)
   expect(result.preserveCase).toBe(true)
 })
 
-test('togglePreserveCase - toggles from true to false', () => {
+test('togglePreserveCase - toggles from true to false', async () => {
   const state = { ...createDefaultState(), preserveCase: true }
-  const result = FindWidgetTogglePreserveCase.togglePreserveCase(state)
+  const result = await FindWidgetTogglePreserveCase.togglePreserveCase(state)
   expect(result.preserveCase).toBe(false)
 })
 
-test('togglePreserveCase - recomputes matches when enabling preserve case', () => {
+test('togglePreserveCase - recomputes matches when enabling preserve case', async () => {
   const state = {
     ...createDefaultState(),
     lines: ['ABC', 'abc', 'Abc'],
@@ -23,9 +33,10 @@ test('togglePreserveCase - recomputes matches when enabling preserve case', () =
     matches: new Uint32Array([0]),
     value: 'abc',
   }
-  const { value } = state
+  const { lines, value } = state
+  editor.lines = lines
 
-  const result = FindWidgetTogglePreserveCase.togglePreserveCase(state)
+  const result = await FindWidgetTogglePreserveCase.togglePreserveCase(state)
   const expected = FindWidgetRefreshWithEditor.refresh(state, value, 0)
 
   expect(result.preserveCase).toBe(true)
@@ -34,7 +45,7 @@ test('togglePreserveCase - recomputes matches when enabling preserve case', () =
   expect(result.matches).toStrictEqual(expected.matches)
 })
 
-test('togglePreserveCase - recomputes matches when disabling preserve case', () => {
+test('togglePreserveCase - recomputes matches when disabling preserve case', async () => {
   const state = {
     ...createDefaultState(),
     lines: ['ABC', 'abc', 'Abc'],
@@ -43,9 +54,10 @@ test('togglePreserveCase - recomputes matches when disabling preserve case', () 
     preserveCase: true,
     value: 'abc',
   }
-  const { value } = state
+  const { lines, value } = state
+  editor.lines = lines
 
-  const result = FindWidgetTogglePreserveCase.togglePreserveCase(state)
+  const result = await FindWidgetTogglePreserveCase.togglePreserveCase(state)
   const expected = FindWidgetRefreshWithEditor.refresh(state, value, 0)
 
   expect(result.preserveCase).toBe(false)

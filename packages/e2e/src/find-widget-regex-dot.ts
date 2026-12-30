@@ -3,21 +3,18 @@ import { setWorkspacePath } from '../test/SetWorkspacePath.js'
 
 export const name = 'find-widget-regex-dot'
 
-// Requires an integrated editor document with the Find widget and its live match state.
-export const skip = 1
-
 export const test: Test = async ({ Editor, expect, FileSystem, FindWidget, Locator, Main, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
-    `${tmpDir}/file1.txt`,
+    `${tmpDir}/${name}.txt`,
     `cat bat hat
 car bar far
 cap tap map
 c.t literal`,
   )
   await setWorkspacePath(Workspace, tmpDir)
-  await Main.openUri(`${tmpDir}/file1.txt`)
+  await Main.openUri(`${tmpDir}/${name}.txt`)
   await Editor.setSelections(new Uint32Array([0, 0, 0, 0]))
   await Editor.openFindWidget()
   await FindWidget.toggleUseRegularExpression()
@@ -34,8 +31,8 @@ c.t literal`,
   // act - search with multiple dots
   await FindWidget.setValue('c..')
 
-  // assert - should match 'cat', 'car', 'cap'
-  await expect(findWidgetMatchCount).toHaveText('1 of 3')
+  // assert - should match 'cat', 'car', 'cap', 'c.t'
+  await expect(findWidgetMatchCount).toHaveText('1 of 4')
 
   // act - search with dot at different position
   await FindWidget.setValue('.at')
@@ -46,8 +43,8 @@ c.t literal`,
   // act - search with multiple dots matching any sequence
   await FindWidget.setValue('c...')
 
-  // assert - should match 4-character words starting with 'c' like 'cat ' or 'c.t '
-  await expect(findWidgetMatchCount).toHaveText('1 of 3')
+  // assert - should match 'cat ', 'car ', 'cap ', 'c.t '
+  await expect(findWidgetMatchCount).toHaveText('1 of 4')
 
   // act - disable regex to search for literal dot
   await FindWidget.toggleUseRegularExpression()

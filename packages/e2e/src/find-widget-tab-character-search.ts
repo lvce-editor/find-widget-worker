@@ -7,13 +7,13 @@ export const test: Test = async ({ Editor, expect, FileSystem, FindWidget, Locat
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
-    `${tmpDir}/file1.txt`,
+    `${tmpDir}/${name}.txt`,
     `column1\tcolumn2\tcolumn3
 row1\tdata1\tdata2
 row2\tdata3\tdata4`,
   )
   await setWorkspacePath(Workspace, tmpDir)
-  await Main.openUri(`${tmpDir}/file1.txt`)
+  await Main.openUri(`${tmpDir}/${name}.txt`)
   await Editor.setSelections(new Uint32Array([0, 0, 0, 0]))
   await Editor.openFindWidget()
 

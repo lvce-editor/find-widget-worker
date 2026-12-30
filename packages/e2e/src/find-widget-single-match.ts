@@ -3,20 +3,17 @@ import { setWorkspacePath } from '../test/SetWorkspacePath.js'
 
 export const name = 'find-widget-single-match'
 
-// Requires an integrated editor document with the Find widget and its live match state.
-export const skip = 1
-
 export const test: Test = async ({ Editor, expect, FileSystem, FindWidget, Locator, Main, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
-    `${tmpDir}/file1.txt`,
+    `${tmpDir}/${name}.txt`,
     `hello world
 foo bar
 test case`,
   )
   await setWorkspacePath(Workspace, tmpDir)
-  await Main.openUri(`${tmpDir}/file1.txt`)
+  await Main.openUri(`${tmpDir}/${name}.txt`)
   await Editor.setSelections(new Uint32Array([0, 0, 0, 0]))
   await Editor.openFindWidget()
 
@@ -42,7 +39,7 @@ test case`,
 
   // assert - navigation buttons should still be enabled for single match
   const buttonPreviousMatch = Locator('[title="Previous Match"]')
-  await expect(buttonPreviousMatch).not.toHaveAttribute('disabled', '')
+  await expect(buttonPreviousMatch).toHaveJSProperty('disabled', false)
   const buttonNextMatch = Locator('[title="Next Match"]')
-  await expect(buttonNextMatch).not.toHaveAttribute('disabled', '')
+  await expect(buttonNextMatch).toHaveJSProperty('disabled', false)
 }

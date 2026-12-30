@@ -3,21 +3,18 @@ import { setWorkspacePath } from '../test/SetWorkspacePath.js'
 
 export const name = 'find-widget-regex-word-boundaries'
 
-// Requires an integrated editor document with the Find widget and its live match state.
-export const skip = 1
-
 export const test: Test = async ({ Editor, expect, FileSystem, FindWidget, Locator, Main, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
-    `${tmpDir}/file1.txt`,
+    `${tmpDir}/${name}.txt`,
     `test testing tested
 retest pretest contest
 test-case test_case testCase
 the test is a test`,
   )
   await setWorkspacePath(Workspace, tmpDir)
-  await Main.openUri(`${tmpDir}/file1.txt`)
+  await Main.openUri(`${tmpDir}/${name}.txt`)
   await Editor.setSelections(new Uint32Array([0, 0, 0, 0]))
   await Editor.openFindWidget()
   await FindWidget.toggleUseRegularExpression()
@@ -29,13 +26,13 @@ the test is a test`,
 
   // assert - should match 'test' at word start (not 'retest', 'pretest', 'contest')
   await expect(findWidgetMatchCount).toBeVisible()
-  await expect(findWidgetMatchCount).toHaveText('1 of 9')
+  await expect(findWidgetMatchCount).toHaveText('1 of 8')
 
   // act - search for 'test' with word boundary at end
   await FindWidget.setValue('test\\b')
 
   // assert - should match 'test' at word end (not 'testing', 'tested', 'testCase')
-  await expect(findWidgetMatchCount).toHaveText('1 of 8')
+  await expect(findWidgetMatchCount).toHaveText('1 of 7')
 
   // act - search for 'test' as complete word with both boundaries
   await FindWidget.setValue('\\btest\\b')

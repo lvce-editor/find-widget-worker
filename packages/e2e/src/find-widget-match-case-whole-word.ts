@@ -3,33 +3,30 @@ import { setWorkspacePath } from '../test/SetWorkspacePath.js'
 
 export const name = 'find-widget-match-case-whole-word'
 
-// Requires an integrated editor document with the Find widget and its live match state.
-export const skip = 1
-
 export const test: Test = async ({ Editor, expect, FileSystem, FindWidget, Locator, Main, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
-    `${tmpDir}/file1.txt`,
+    `${tmpDir}/${name}.txt`,
     `Test testing TESTING
 test tested tester
 Test is a test`,
   )
   await setWorkspacePath(Workspace, tmpDir)
-  await Main.openUri(`${tmpDir}/file1.txt`)
+  await Main.openUri(`${tmpDir}/${name}.txt`)
   await Editor.setSelections(new Uint32Array([0, 0, 0, 0]))
   await Editor.openFindWidget()
   await FindWidget.setValue(`Test`)
 
   // assert - before enabling options, should find all case-insensitive partial matches
   const findWidgetMatchCount = Locator(`.FindWidgetMatchCount`)
-  await expect(findWidgetMatchCount).toHaveText('1 of 7')
+  await expect(findWidgetMatchCount).toHaveText('1 of 8')
 
   // act - enable match case
   await FindWidget.toggleMatchCase()
 
   // assert - should only match "Test" exactly (case-sensitive)
-  await expect(findWidgetMatchCount).toHaveText('1 of 3')
+  await expect(findWidgetMatchCount).toHaveText('1 of 2')
 
   // act - also enable match whole word
   await FindWidget.toggleMatchWholeWord()

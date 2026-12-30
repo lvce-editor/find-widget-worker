@@ -4,21 +4,18 @@ import { setWorkspacePath } from '../test/SetWorkspacePath.js'
 
 export const name = 'find-widget-regex-quantifiers'
 
-// Requires an integrated editor document with the Find widget and its live match state.
-export const skip = 1
-
 export const test: Test = async ({ Editor, expect, FileSystem, FindWidget, Locator, Main, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
-    `${tmpDir}/file1.txt`,
+    `${tmpDir}/${name}.txt`,
     `a aa aaa aaaa aaaaa
 ab abb abbb abbbb
 color colour colouur
 test tested testing`,
   )
   await setWorkspacePath(Workspace, tmpDir)
-  await Main.openUri(`${tmpDir}/file1.txt`)
+  await Main.openUri(`${tmpDir}/${name}.txt`)
   await Editor.setSelections(new Uint32Array([0, 0, 0, 0]))
   await Editor.openFindWidget()
   await FindWidget.toggleUseRegularExpression()
@@ -28,9 +25,9 @@ test tested testing`,
   // act - search with * quantifier (zero or more)
   await FindWidget.setValue('ab*')
 
-  // assert - should match 'a', 'ab', 'abb', 'abbb', 'abbbb', etc.
+  // assert - should match each of the 15 single 'a's, 'ab', 'abb', 'abbb' and 'abbbb'
   await expect(findWidgetMatchCount).toBeVisible()
-  await expect(findWidgetMatchCount).toHaveText('1 of 9')
+  await expect(findWidgetMatchCount).toHaveText('1 of 19')
 
   // act - search with + quantifier (one or more)
   await FindWidget.setValue('ab+')
@@ -48,7 +45,7 @@ test tested testing`,
   await FindWidget.setValue('a{3}')
 
   // assert - should match sequences of exactly 3 a's (non-overlapping)
-  await expect(findWidgetMatchCount).toHaveText('1 of 2')
+  await expect(findWidgetMatchCount).toHaveText('1 of 3')
 
   // act - search with {n,} quantifier (n or more)
   await FindWidget.setValue('a{4,}')
@@ -60,7 +57,7 @@ test tested testing`,
   await FindWidget.setValue('b{2,3}')
 
   // assert - should match 'bb' and 'bbb' sequences
-  await expect(findWidgetMatchCount).toHaveText('1 of 4')
+  await expect(findWidgetMatchCount).toHaveText('1 of 3')
 
   // act - search with lazy quantifier *?
   await FindWidget.setValue('test.*?ed')

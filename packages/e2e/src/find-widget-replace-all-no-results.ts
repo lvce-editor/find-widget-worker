@@ -3,20 +3,17 @@ import { setWorkspacePath } from '../test/SetWorkspacePath.js'
 
 export const name = 'find-widget-replace-all-no-results'
 
-// Requires an integrated editor document with the Find widget and its live match state.
-export const skip = 1
-
 export const test: Test = async ({ Editor, expect, FileSystem, FindWidget, Locator, Main, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
-    `${tmpDir}/file1.txt`,
+    `${tmpDir}/${name}.txt`,
     `content 1
 content 2
 content 3`,
   )
   await setWorkspacePath(Workspace, tmpDir)
-  await Main.openUri(`${tmpDir}/file1.txt`)
+  await Main.openUri(`${tmpDir}/${name}.txt`)
   await Editor.setSelections(new Uint32Array([0, 0, 0, 0]))
   await Editor.openFindWidget()
   await FindWidget.setValue('nonexistent-text')
@@ -28,12 +25,11 @@ content 3`,
   await expect(findWidgetMatchCount).toBeVisible()
   await expect(findWidgetMatchCount).toHaveText('No Results')
 
-  // assert - replace all button should be disabled
-  const buttonReplaceAll = Locator('[title="Replace All"]')
-  await expect(buttonReplaceAll).toHaveAttribute('disabled', '')
+  // act - replace all without any match
+  await FindWidget.replaceAll()
 
-  // act - attempt replace all (should not change anything)
-  // Since the button is disabled, we verify the file content remains unchanged
+  // assert - nothing should be replaced
+  await expect(findWidgetMatchCount).toHaveText('No Results')
   await Editor.shouldHaveText(`content 1
 content 2
 content 3`)

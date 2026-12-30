@@ -3,15 +3,12 @@ import { setWorkspacePath } from '../test/SetWorkspacePath.js'
 
 export const name = 'find-widget-long-search-string'
 
-// Requires an integrated editor document with the Find widget and its live match state.
-export const skip = 1
-
 export const test: Test = async ({ Editor, expect, FileSystem, FindWidget, Locator, Main, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   const longString = 'a'.repeat(500)
   await FileSystem.writeFile(
-    `${tmpDir}/file1.txt`,
+    `${tmpDir}/${name}.txt`,
     `short text
 ${longString}
 another line
@@ -19,7 +16,7 @@ ${longString}
 end of file`,
   )
   await setWorkspacePath(Workspace, tmpDir)
-  await Main.openUri(`${tmpDir}/file1.txt`)
+  await Main.openUri(`${tmpDir}/${name}.txt`)
   await Editor.setSelections(new Uint32Array([0, 0, 0, 0]))
   await Editor.openFindWidget()
 
@@ -41,6 +38,6 @@ end of file`,
   const partialString = 'a'.repeat(250)
   await FindWidget.setValue(partialString)
 
-  // assert - should still find matches
-  await expect(findWidgetMatchCount).toHaveText('1 of 2')
+  // assert - each long line contains two non-overlapping partial matches
+  await expect(findWidgetMatchCount).toHaveText('1 of 4')
 }

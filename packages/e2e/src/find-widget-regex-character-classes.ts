@@ -3,21 +3,18 @@ import { setWorkspacePath } from '../test/SetWorkspacePath.js'
 
 export const name = 'find-widget-regex-character-classes'
 
-// Requires an integrated editor document with the Find widget and its live match state.
-export const skip = 1
-
 export const test: Test = async ({ Editor, expect, FileSystem, FindWidget, Locator, Main, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
-    `${tmpDir}/file1.txt`,
+    `${tmpDir}/${name}.txt`,
     `abc 123 def 456
 hello_world test123
    spaces   tabs	here
 UPPER lower MiXeD`,
   )
   await setWorkspacePath(Workspace, tmpDir)
-  await Main.openUri(`${tmpDir}/file1.txt`)
+  await Main.openUri(`${tmpDir}/${name}.txt`)
   await Editor.setSelections(new Uint32Array([0, 0, 0, 0]))
   await Editor.openFindWidget()
   await FindWidget.toggleUseRegularExpression()
@@ -41,35 +38,35 @@ UPPER lower MiXeD`,
   await FindWidget.setValue('\\s+')
 
   // assert - should find all whitespace sequences
-  await expect(findWidgetMatchCount).toHaveText('1 of 10')
+  await expect(findWidgetMatchCount).toHaveText('1 of 9')
 
-  // act - search for lowercase letters only with [a-z]+
+  // act - search for letters with [a-z]+ (case-insensitive by default)
   await FindWidget.setValue('[a-z]+')
 
-  // assert - should find lowercase letter sequences
-  await expect(findWidgetMatchCount).toHaveText('1 of 12')
+  // assert - should find letter sequences
+  await expect(findWidgetMatchCount).toHaveText('1 of 11')
 
-  // act - search for uppercase letters only with [A-Z]+
+  // act - search for letters with [A-Z]+ (case-insensitive by default)
   await FindWidget.setValue('[A-Z]+')
 
-  // assert - should find uppercase letter sequences
-  await expect(findWidgetMatchCount).toHaveText('1 of 3')
+  // assert - should find the same letter sequences
+  await expect(findWidgetMatchCount).toHaveText('1 of 11')
 
   // act - search for non-digits with \D+
   await FindWidget.setValue('\\D+')
 
   // assert - should find all non-digit sequences
-  await expect(findWidgetMatchCount).toHaveText('1 of 4')
+  await expect(findWidgetMatchCount).toHaveText('1 of 5')
 
   // act - search for specific character range [a-f0-3]+
   await FindWidget.setValue('[a-f0-3]+')
 
   // assert - should find matching sequences
-  await expect(findWidgetMatchCount).toHaveText('1 of 7')
+  await expect(findWidgetMatchCount).toHaveText('1 of 14')
 
   // act - search for negated character class [^a-z]+
   await FindWidget.setValue('[^a-z]+')
 
-  // assert - should find sequences without lowercase letters
-  await expect(findWidgetMatchCount).toHaveText('1 of 12')
+  // assert - should find sequences without letters
+  await expect(findWidgetMatchCount).toHaveText('1 of 10')
 }

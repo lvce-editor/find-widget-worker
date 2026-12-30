@@ -3,22 +3,16 @@ import { setWorkspacePath } from '../test/SetWorkspacePath.js'
 
 export const name = 'find-widget-resize'
 
-// Skipped until the integrated app ships the editor-worker fix that commits widget
-// command results against the latest editor state. Without it, a close issued while a
-// pointer command is still pending can be overwritten and the widget stays visible.
-// Enable after the editor-worker and lvce-editor dependency integration is verified.
-export const skip = 1
-
 export const test: Test = async ({ Editor, expect, FileSystem, FindWidget, Locator, Main, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
-    `${tmpDir}/file1.txt`,
+    `${tmpDir}/${name}.txt`,
     `content 1
 content 2`,
   )
   await setWorkspacePath(Workspace, tmpDir)
-  await Main.openUri(`${tmpDir}/file1.txt`)
+  await Main.openUri(`${tmpDir}/${name}.txt`)
   await Editor.setSelections(new Uint32Array([0, 0, 0, 7]))
   await Editor.openFindWidget()
 
@@ -26,6 +20,7 @@ content 2`,
   const resizer = Locator('.FindWidget .Resizer')
   const findWidgetInput = Locator('.FindWidget .MultilineInputBox')
   await expect(findWidget).toBeVisible()
+  await expect(findWidget).toHaveCSS('left', '672px')
   await expect(findWidget).toHaveCSS('width', '300px')
   await expect(resizer).toBeVisible()
   await expect(findWidgetInput).toBeFocused()
@@ -43,10 +38,21 @@ content 2`,
     } as unknown as string)
   }
 
-  // act - drag the left edge far to the left: the widget widens, bounded by the editor
-  await dispatchPointer('pointerdown', 300)
-  await dispatchPointer('pointermove', 0)
-  await dispatchPointer('pointerup', 0)
+  // act - drag the left edge to the left
+  await dispatchPointer('pointerdown', 672)
+  await dispatchPointer('pointermove', 572)
+
+  // assert - the widget widens and its right edge stays in place
+  await expect(findWidget).toHaveCSS('left', '572px')
+  await expect(findWidget).toHaveCSS('width', '400px')
+
+  // act - drag beyond the left edge of the editor
+  await dispatchPointer('pointermove', -100)
+  await dispatchPointer('pointerup', -100)
+
+  // assert - clamped to the editor
+  await expect(findWidget).toHaveCSS('left', '0px')
+  await expect(findWidget).toHaveCSS('width', '972px')
 
   // act - drag the left edge far to the right: the widget narrows but never below its minimum width
   await dispatchPointer('pointerdown', 0)
@@ -54,6 +60,7 @@ content 2`,
   await dispatchPointer('pointerup', 10_000)
 
   // assert - clamped to the minimum width
+  await expect(findWidget).toHaveCSS('left', '672px')
   await expect(findWidget).toHaveCSS('width', '300px')
 
   // act - pointer movement after release has no effect

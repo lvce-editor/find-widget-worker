@@ -7,7 +7,7 @@ export const test: Test = async ({ Editor, expect, FileSystem, FindWidget, Locat
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
-    `${tmpDir}/file1.txt`,
+    `${tmpDir}/${name}.txt`,
     `one
 two
 three
@@ -15,7 +15,7 @@ beta target
 gamma target`,
   )
   await setWorkspacePath(Workspace, tmpDir)
-  await Main.openUri(`${tmpDir}/file1.txt`)
+  await Main.openUri(`${tmpDir}/${name}.txt`)
   await Editor.setSelections(new Uint32Array([0, 0, 0, 0]))
   await Editor.openFindWidget()
   const findWidgetMatchCount = Locator(`.FindWidgetMatchCount`)

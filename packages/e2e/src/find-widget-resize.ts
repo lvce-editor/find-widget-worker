@@ -3,7 +3,7 @@ import { setWorkspacePath } from '../test/SetWorkspacePath.js'
 
 export const name = 'find-widget-resize'
 
-export const test: Test = async ({ Editor, expect, FileSystem, FindWidget, Locator, Main, Workspace }) => {
+export const test: Test = async ({ Command, Editor, expect, FileSystem, FindWidget, Locator, Main, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
@@ -38,6 +38,9 @@ content 2`,
     } as unknown as string)
   }
 
+  // Firefox has no active pointer for synthetic events, so real pointer capture throws
+  await Command.execute('PointerCapture.mock')
+
   // act - drag the left edge to the left
   await dispatchPointer('pointerdown', 672)
   await dispatchPointer('pointermove', 572)
@@ -68,6 +71,8 @@ content 2`,
 
   // assert - width unchanged after release
   await expect(findWidget).toHaveCSS('width', '300px')
+
+  await Command.execute('PointerCapture.unmock')
 
   // assert - the search input keeps its value and focus after resizing
   await expect(findWidgetInput).toHaveValue('content')

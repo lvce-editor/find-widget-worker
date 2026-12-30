@@ -2,20 +2,17 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 import { setWorkspacePath } from '../test/SetWorkspacePath.js'
 
 export const name = 'find-widget-open-no-selection'
-// Requires an integrated editor document with the Find widget and its live match state.
-export const skip = 1
-
 export const test: Test = async ({ Editor, expect, FileSystem, Locator, Main, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
-    `${tmpDir}/file1.txt`,
+    `${tmpDir}/${name}.txt`,
     `content 1
 content 2
 content 3`,
   )
   await setWorkspacePath(Workspace, tmpDir)
-  await Main.openUri(`${tmpDir}/file1.txt`)
+  await Main.openUri(`${tmpDir}/${name}.txt`)
 
   // act - open find widget with no text selected (cursor at position 0,0)
   await Editor.setSelections(new Uint32Array([0, 0, 0, 0]))

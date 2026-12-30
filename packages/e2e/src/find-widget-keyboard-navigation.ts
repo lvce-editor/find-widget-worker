@@ -3,20 +3,17 @@ import { setWorkspacePath } from '../test/SetWorkspacePath.js'
 
 export const name = 'find-widget-keyboard-navigation'
 
-// Requires an integrated editor document with the Find widget and its live match state.
-export const skip = 1
-
 export const test: Test = async ({ Editor, expect, FileSystem, FindWidget, Locator, Main, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
-    `${tmpDir}/file1.txt`,
+    `${tmpDir}/${name}.txt`,
     `content 1
 content 2
 content 3`,
   )
   await setWorkspacePath(Workspace, tmpDir)
-  await Main.openUri(`${tmpDir}/file1.txt`)
+  await Main.openUri(`${tmpDir}/${name}.txt`)
   await Editor.setSelections(new Uint32Array([0, 0, 0, 7]))
   await Editor.openFindWidget()
 

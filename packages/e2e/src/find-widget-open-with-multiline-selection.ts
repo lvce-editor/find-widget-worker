@@ -3,14 +3,14 @@ import { setWorkspacePath } from '../test/SetWorkspacePath.js'
 
 export const name = 'find-widget-open-with-multiline-selection'
 
-// Requires an integrated editor document with the Find widget and its live match state.
+// Multi-line search is not supported: matches are computed for each line separately.
 export const skip = 1
 
 export const test: Test = async ({ Editor, expect, FileSystem, Locator, Main, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
-    `${tmpDir}/file1.txt`,
+    `${tmpDir}/${name}.txt`,
     `line 1
 line 2
 line 3
@@ -19,7 +19,7 @@ line 2
 line 3`,
   )
   await setWorkspacePath(Workspace, tmpDir)
-  await Main.openUri(`${tmpDir}/file1.txt`)
+  await Main.openUri(`${tmpDir}/${name}.txt`)
 
   // act - select text spanning multiple lines (line 1 through line 2)
   await Editor.setSelections(new Uint32Array([0, 0, 1, 6]))

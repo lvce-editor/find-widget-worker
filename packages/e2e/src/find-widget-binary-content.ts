@@ -10,9 +10,9 @@ export const test: Test = async ({ Editor, expect, FileSystem, FindWidget, Locat
   const controlCharacters = String.fromCodePoint(0, 1, 2, 3)
   // eslint-disable-next-line e18e/prefer-string-fromcharcode -- Keep code points explicit in this binary-content fixture.
   const extendedCharacters = String.fromCodePoint(0xff, 0xfe, 0xfd)
-  await FileSystem.writeFile(`${tmpDir}/file1.txt`, `normal text\n${controlCharacters}\nmore normal text\n${extendedCharacters}\nend of file`)
+  await FileSystem.writeFile(`${tmpDir}/${name}.txt`, `normal text\n${controlCharacters}\nmore normal text\n${extendedCharacters}\nend of file`)
   await setWorkspacePath(Workspace, tmpDir)
-  await Main.openUri(`${tmpDir}/file1.txt`)
+  await Main.openUri(`${tmpDir}/${name}.txt`)
   await Editor.setSelections(new Uint32Array([0, 0, 0, 0]))
   await Editor.openFindWidget()
 

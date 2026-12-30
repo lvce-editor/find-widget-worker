@@ -4,20 +4,17 @@ import { setWorkspacePath } from '../test/SetWorkspacePath.js'
 
 export const name = 'find-widget-incremental-search'
 
-// Requires an integrated editor document with the Find widget and its live match state.
-export const skip = 1
-
 export const test: Test = async ({ Editor, expect, FileSystem, FindWidget, Locator, Main, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
-    `${tmpDir}/file1.txt`,
+    `${tmpDir}/${name}.txt`,
     `content contains containers
 context control conclude
 contain contest continue`,
   )
   await setWorkspacePath(Workspace, tmpDir)
-  await Main.openUri(`${tmpDir}/file1.txt`)
+  await Main.openUri(`${tmpDir}/${name}.txt`)
   await Editor.setSelections(new Uint32Array([0, 0, 0, 0]))
   await Editor.openFindWidget()
 
@@ -45,19 +42,19 @@ contain contest continue`,
   await FindWidget.setValue('cont')
 
   // assert - should have fewer matches
-  await expect(findWidgetMatchCount).toHaveText('1 of 6')
+  await expect(findWidgetMatchCount).toHaveText('1 of 8')
 
   // act - type 'conte'
   await FindWidget.setValue('conte')
 
   // assert - should narrow down more
-  await expect(findWidgetMatchCount).toHaveText('1 of 4')
+  await expect(findWidgetMatchCount).toHaveText('1 of 3')
 
   // act - type 'conten'
   await FindWidget.setValue('conten')
 
   // assert - should have even fewer matches
-  await expect(findWidgetMatchCount).toHaveText('1 of 2')
+  await expect(findWidgetMatchCount).toHaveText('1 of 1')
 
   // act - type 'content'
   await FindWidget.setValue('content')

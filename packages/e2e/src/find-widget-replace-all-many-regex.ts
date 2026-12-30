@@ -12,9 +12,9 @@ export const test: Test = async ({ Editor, FileSystem, FindWidget, Main, Workspa
     lines.push(`item-${i}`)
   }
   const content = lines.join('\n')
-  await FileSystem.writeFile(`${tmpDir}/file1.txt`, content)
+  await FileSystem.writeFile(`${tmpDir}/${name}.txt`, content)
   await setWorkspacePath(Workspace, tmpDir)
-  await Main.openUri(`${tmpDir}/file1.txt`)
+  await Main.openUri(`${tmpDir}/${name}.txt`)
   await Editor.setSelections(new Uint32Array([0, 0, 0, 0]))
   await Editor.openFindWidget()
   await FindWidget.toggleUseRegularExpression()

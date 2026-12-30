@@ -3,21 +3,18 @@ import { setWorkspacePath } from '../test/SetWorkspacePath.js'
 
 export const name = 'find-widget-whole-word-regex'
 
-// Requires an integrated editor document with the Find widget and its live match state.
-export const skip = 1
-
 export const test: Test = async ({ Editor, expect, FileSystem, FindWidget, Locator, Main, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
-    `${tmpDir}/file1.txt`,
+    `${tmpDir}/${name}.txt`,
     `test testing tested
 retest pretest contest
 test123 123test test
 the test is a test`,
   )
   await setWorkspacePath(Workspace, tmpDir)
-  await Main.openUri(`${tmpDir}/file1.txt`)
+  await Main.openUri(`${tmpDir}/${name}.txt`)
   await Editor.setSelections(new Uint32Array([0, 0, 0, 0]))
   await Editor.openFindWidget()
 
@@ -56,5 +53,5 @@ the test is a test`,
 
   // assert - should now match all occurrences of 'test'
   await expect(matchWholeWordButton).toHaveAttribute(`aria-checked`, 'false')
-  await expect(findWidgetMatchCount).toHaveText('1 of 10')
+  await expect(findWidgetMatchCount).toHaveText('1 of 11')
 }

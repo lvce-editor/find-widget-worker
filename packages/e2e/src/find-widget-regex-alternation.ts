@@ -4,21 +4,18 @@ import { setWorkspacePath } from '../test/SetWorkspacePath.js'
 
 export const name = 'find-widget-regex-alternation'
 
-// Requires an integrated editor document with the Find widget and its live match state.
-export const skip = 1
-
 export const test: Test = async ({ Editor, expect, FileSystem, FindWidget, Locator, Main, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
-    `${tmpDir}/file1.txt`,
+    `${tmpDir}/${name}.txt`,
     `apple banana cherry
 orange grape apple
 cherry banana orange
 pear apple grape`,
   )
   await setWorkspacePath(Workspace, tmpDir)
-  await Main.openUri(`${tmpDir}/file1.txt`)
+  await Main.openUri(`${tmpDir}/${name}.txt`)
   await Editor.setSelections(new Uint32Array([0, 0, 0, 0]))
   await Editor.openFindWidget()
   await FindWidget.toggleUseRegularExpression()
@@ -53,8 +50,8 @@ pear apple grape`,
   // act - alternation with quantifiers
   await FindWidget.setValue('(app|grap)le')
 
-  // assert - should match 'apple' and 'grape'
-  await expect(findWidgetMatchCount).toHaveText('1 of 5')
+  // assert - should match 'apple' only ('grape' does not end with 'le')
+  await expect(findWidgetMatchCount).toHaveText('1 of 3')
 
   // act - alternation at word boundaries
   await FindWidget.setValue('\\b(apple|grape)\\b')

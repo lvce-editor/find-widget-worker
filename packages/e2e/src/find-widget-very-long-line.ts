@@ -9,7 +9,7 @@ export const test: Test = async ({ Editor, expect, FileSystem, FindWidget, Locat
   const longPrefix = 'x'.repeat(5000)
   const longSuffix = 'y'.repeat(5000)
   await FileSystem.writeFile(
-    `${tmpDir}/file1.txt`,
+    `${tmpDir}/${name}.txt`,
     `short line
 ${longPrefix}needle${longSuffix}
 another short line
@@ -17,7 +17,7 @@ ${longPrefix}needle${longSuffix}
 final line`,
   )
   await setWorkspacePath(Workspace, tmpDir)
-  await Main.openUri(`${tmpDir}/file1.txt`)
+  await Main.openUri(`${tmpDir}/${name}.txt`)
   await Editor.setSelections(new Uint32Array([0, 0, 0, 0]))
   await Editor.openFindWidget()
 

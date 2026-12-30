@@ -1,4 +1,8 @@
 import { setWorkspacePath } from './SetWorkspacePath.js'
+
+// Each test uses its own file, because the editor restores the find widget state per file
+// and with --reuse-page the state of a shared file would leak into the next test.
+
 /** @typedef {import('@lvce-editor/test-with-playwright').Test} Test */
 
 /**
@@ -40,15 +44,16 @@ const getNavigationIndex = (direction, steps, count) => {
 }
 
 /**
+ * @param {string} name
  * @param {FindOptions} options
  * @returns {Test}
  */
-export const createFindTest = (options) => {
+export const createFindTest = (name, options) => {
   return async ({ FileSystem, Workspace, Main, Editor, Locator, expect, FindWidget }) => {
     const tmpDir = await FileSystem.getTmpDir()
-    await FileSystem.writeFile(`${tmpDir}/file1.txt`, options.content)
+    await FileSystem.writeFile(`${tmpDir}/${name}.txt`, options.content)
     await setWorkspacePath(Workspace, tmpDir)
-    await Main.openUri(`${tmpDir}/file1.txt`)
+    await Main.openUri(`${tmpDir}/${name}.txt`)
     await Editor.setSelections(new Uint32Array([0, 0, 0, 0]))
     await Editor.openFindWidget()
 
@@ -79,15 +84,16 @@ export const createFindTest = (options) => {
 }
 
 /**
+ * @param {string} name
  * @param {ReplaceAllOptions} options
  * @returns {Test}
  */
-export const createReplaceAllTest = (options) => {
+export const createReplaceAllTest = (name, options) => {
   return async ({ FileSystem, Workspace, Main, Editor, Locator, expect, FindWidget }) => {
     const tmpDir = await FileSystem.getTmpDir()
-    await FileSystem.writeFile(`${tmpDir}/file1.txt`, options.content)
+    await FileSystem.writeFile(`${tmpDir}/${name}.txt`, options.content)
     await setWorkspacePath(Workspace, tmpDir)
-    await Main.openUri(`${tmpDir}/file1.txt`)
+    await Main.openUri(`${tmpDir}/${name}.txt`)
     await Editor.setSelections(new Uint32Array([0, 0, 0, 0]))
     await Editor.openFindWidget()
     await FindWidget.setValue(options.query)

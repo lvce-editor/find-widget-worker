@@ -3,20 +3,17 @@ import { setWorkspacePath } from '../test/SetWorkspacePath.js'
 
 export const name = 'find-widget-regex-overlapping'
 
-// Requires an integrated editor document with the Find widget and its live match state.
-export const skip = 1
-
 export const test: Test = async ({ Editor, expect, FileSystem, FindWidget, Locator, Main, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
-    `${tmpDir}/file1.txt`,
+    `${tmpDir}/${name}.txt`,
     `aaa
 abab
 aaaaa`,
   )
   await setWorkspacePath(Workspace, tmpDir)
-  await Main.openUri(`${tmpDir}/file1.txt`)
+  await Main.openUri(`${tmpDir}/${name}.txt`)
   await Editor.setSelections(new Uint32Array([0, 0, 0, 0]))
   await Editor.openFindWidget()
   await FindWidget.toggleUseRegularExpression()
@@ -33,8 +30,8 @@ aaaaa`,
   // act - search for 'a+' pattern (greedy match)
   await FindWidget.setValue('a+')
 
-  // assert - greedy match should find entire runs of 'a's
-  await expect(findWidgetMatchCount).toHaveText('1 of 2')
+  // assert - greedy match should find entire runs of 'a's: one in 'aaa', two in 'abab', one in 'aaaaa'
+  await expect(findWidgetMatchCount).toHaveText('1 of 4')
 
   // act - search for pattern that could overlap in 'abab'
   await FindWidget.setValue('ab')

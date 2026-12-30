@@ -4,21 +4,18 @@ import { setWorkspacePath } from '../test/SetWorkspacePath.js'
 
 export const name = 'find-widget-regex-case-insensitive'
 
-// Requires an integrated editor document with the Find widget and its live match state.
-export const skip = 1
-
 export const test: Test = async ({ Editor, expect, FileSystem, FindWidget, Locator, Main, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(
-    `${tmpDir}/file1.txt`,
+    `${tmpDir}/${name}.txt`,
     `Hello World
 HELLO WORLD
 hello world
 HeLLo WoRLD`,
   )
   await setWorkspacePath(Workspace, tmpDir)
-  await Main.openUri(`${tmpDir}/file1.txt`)
+  await Main.openUri(`${tmpDir}/${name}.txt`)
   await Editor.setSelections(new Uint32Array([0, 0, 0, 0]))
   await Editor.openFindWidget()
   await FindWidget.toggleUseRegularExpression()
@@ -39,22 +36,22 @@ HeLLo WoRLD`,
   // act - search with regex pattern using character class
   await FindWidget.setValue('[hw]ello')
 
-  // assert - should match 'Hello', 'HELLO', 'hello', 'HeLLo', 'World', 'WORLD', 'world', 'WoRLD'
-  await expect(findWidgetMatchCount).toHaveText('1 of 8')
+  // assert - should match 'Hello', 'HELLO', 'hello', 'HeLLo'
+  await expect(findWidgetMatchCount).toHaveText('1 of 4')
 
   // act - enable match case
   await FindWidget.toggleMatchCase()
 
-  // assert - should only match lowercase 'hello' and 'world'
+  // assert - should only match lowercase 'hello'
   await expect(matchCaseButton).toHaveAttribute(`aria-checked`, 'true')
-  await expect(findWidgetMatchCount).toHaveText('1 of 2')
+  await expect(findWidgetMatchCount).toHaveText('1 of 1')
 
   // act - disable match case again
   await FindWidget.toggleMatchCase()
 
   // assert - should find all case variations again
   await expect(matchCaseButton).toHaveAttribute(`aria-checked`, 'false')
-  await expect(findWidgetMatchCount).toHaveText('1 of 8')
+  await expect(findWidgetMatchCount).toHaveText('1 of 4')
 
   // act - test regex with alternation case-insensitive
   await FindWidget.setValue('HELLO|world')
